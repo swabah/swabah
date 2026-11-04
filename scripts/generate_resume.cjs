@@ -7,7 +7,7 @@ const distOutputPath = path.resolve('dist', 'Ahmed-Swabah-Resume.pdf');
 
 const doc = new PDFDocument({
   size: 'A4', // 595.28 x 841.89 pt
-  margins: { top: 34, bottom: 34, left: 40, right: 40 },
+  margins: { top: 32, bottom: 32, left: 40, right: 40 },
   bufferPages: true
 });
 
@@ -17,16 +17,16 @@ doc.pipe(stream);
 const contentWidth = 595.28 - 80; // 515.28 pt
 
 // Colors
-const PRIMARY = '#0f172a'; // Slate 900
-const MUTED = '#475569';   // Slate 600
-const ACCENT = '#2563eb';  // Blue 600
-const RULE_COLOR = '#cbd5e1'; // Slate 300
+const PRIMARY = '#0f172a';       // Slate 900
+const MUTED = '#475569';         // Slate 600
+const ACCENT = '#1d4ed8';        // Blue 700
+const RULE_COLOR = '#cbd5e1';    // Slate 300
 
 function addSectionHeader(title) {
-  doc.moveDown(0.35);
+  doc.moveDown(0.28);
   const y = doc.y;
   doc.font('Helvetica-Bold')
-     .fontSize(10)
+     .fontSize(9.5)
      .fillColor(PRIMARY)
      .text(title, 40, y);
   
@@ -46,16 +46,16 @@ function addSectionHeader(title) {
 doc.font('Helvetica-Bold')
    .fontSize(22)
    .fillColor(PRIMARY)
-   .text('Ahmed Swabah', 40, 34);
+   .text('Ahmed Swabah', 40, 32);
 
 // Subtitle
 doc.font('Helvetica')
-   .fontSize(11)
+   .fontSize(10.5)
    .fillColor(MUTED)
-   .text('Full-Stack Software Engineer & SaaS Builder', 40, doc.y + 2);
+   .text('Full-Stack Software Engineer & SaaS Builder', 40, doc.y + 1.5);
 
 // Contact row
-doc.moveDown(0.2);
+doc.moveDown(0.15);
 const contactY = doc.y;
 
 const contacts = [
@@ -87,10 +87,10 @@ doc.y = contactY + 11;
 // 1. PROFESSIONAL SUMMARY
 addSectionHeader('PROFESSIONAL SUMMARY');
 doc.font('Helvetica')
-   .fontSize(8.5)
+   .fontSize(8.2)
    .fillColor(PRIMARY)
    .text(
-     'Full-Stack Software Engineer & SaaS Builder specializing in modern TypeScript/JavaScript ecosystems with hands-on experience architecting and shipping 20+ production-grade web applications. Deep expertise in scalable multi-tenant SaaS architectures, real-time event pipelines (SSE, Redis), type-safe data layers (PostgreSQL, Neon Serverless, Drizzle ORM, Prisma), and AI extraction systems. Proven track record taking products from zero to one with end-to-end ownership across frontend, backend, background jobs, and cloud infrastructure.',
+     'Full-Stack Software Engineer & SaaS Builder specializing in modern TypeScript/JavaScript ecosystems with hands-on experience architecting and shipping 20+ production-grade web applications. Key architect behind flagship platforms including Greenroom (B2B2C festival operating system), Haber AI (multi-tenant pediatric clinic operations SaaS), Naadi Loop (care follow-up engine), Mirqat Institute (bilingual academy platform), and Royal Jet Travels (offline-ready PWA). Deep expertise in scalable multi-tenant architectures, real-time event pipelines (SSE, Redis), type-safe data layers (PostgreSQL, Drizzle ORM, Prisma), and AI extraction systems with end-to-end cloud ownership.',
      40,
      doc.y,
      { width: contentWidth, lineGap: 1.2, align: 'justify' }
@@ -100,25 +100,25 @@ doc.font('Helvetica')
 addSectionHeader('EXPERIENCE');
 
 function renderExperience(title, company, type, period, location, skills, bullets) {
-  doc.moveDown(0.25);
+  doc.moveDown(0.18);
   const startY = doc.y;
   
   // Header line: Title • Company · Type
-  doc.font('Helvetica-Bold').fontSize(9).fillColor(PRIMARY).text(`${title} • `, 40, startY, { continued: true });
+  doc.font('Helvetica-Bold').fontSize(8.8).fillColor(PRIMARY).text(`${title} • `, 40, startY, { continued: true });
   doc.font('Helvetica-Bold').fillColor(ACCENT).text(`${company} `, { continued: true });
   doc.font('Helvetica').fillColor(MUTED).text(`· ${type}`);
   
   // Subline: Period | Location
-  doc.font('Helvetica').fontSize(8).fillColor(MUTED).text(`${period} | ${location}`, 40, doc.y + 1);
+  doc.font('Helvetica').fontSize(7.8).fillColor(MUTED).text(`${period} | ${location}`, 40, doc.y + 0.8);
   
   // Skills line
-  doc.font('Helvetica-Bold').fontSize(7.5).fillColor(MUTED).text('Skills: ', 40, doc.y + 1, { continued: true });
+  doc.font('Helvetica-Bold').fontSize(7.5).fillColor(MUTED).text('Skills: ', 40, doc.y + 0.8, { continued: true });
   doc.font('Helvetica').text(skills);
   
   // Bullets
   bullets.forEach(b => {
-    doc.font('Helvetica').fontSize(8).fillColor(PRIMARY)
-       .text(`• ${b}`, 48, doc.y + 1, { width: contentWidth - 8, lineGap: 1 });
+    doc.font('Helvetica').fontSize(7.8).fillColor(PRIMARY)
+       .text(`• ${b}`, 48, doc.y + 0.8, { width: contentWidth - 8, lineGap: 0.8 });
   });
 }
 
@@ -185,14 +185,14 @@ renderExperience(
 
 // 3. EDUCATION
 addSectionHeader('EDUCATION');
-doc.moveDown(0.15);
-doc.font('Helvetica-Bold').fontSize(9).fillColor(PRIMARY).text('Bachelor of Computer Applications (BCA)', 40, doc.y, { continued: true });
-doc.font('Helvetica').fontSize(8.5).fillColor(MUTED).text('  •  Indira Gandhi National Open University (IGNOU)');
-doc.font('Helvetica').fontSize(8).fillColor(MUTED).text('Jan 2022 – Jan 2026', 40, doc.y + 1);
+doc.moveDown(0.12);
+doc.font('Helvetica-Bold').fontSize(8.8).fillColor(PRIMARY).text('Bachelor of Computer Applications (BCA)', 40, doc.y, { continued: true });
+doc.font('Helvetica').fontSize(8.2).fillColor(MUTED).text('  •  Indira Gandhi National Open University (IGNOU)');
+doc.font('Helvetica').fontSize(7.8).fillColor(MUTED).text('Jan 2022 – Jan 2026', 40, doc.y + 0.8);
 
 // 4. TECHNICAL SKILLS
 addSectionHeader('TECHNICAL SKILLS');
-doc.moveDown(0.15);
+doc.moveDown(0.12);
 
 const skillsList = [
   { label: 'Frontend', items: 'Next.js 16, React 19, TypeScript, Tailwind CSS v4, Astro 5, TanStack Router, shadcn/ui, Radix UI, Framer Motion, HTML5 Canvas' },
@@ -205,72 +205,96 @@ const skillsList = [
 ];
 
 skillsList.forEach(s => {
-  doc.font('Helvetica-Bold').fontSize(8).fillColor(PRIMARY).text(`${s.label.padEnd(20, ' ')}: `, 40, doc.y + 1, { continued: true });
+  doc.font('Helvetica-Bold').fontSize(7.8).fillColor(PRIMARY).text(`${s.label.padEnd(20, ' ')}: `, 40, doc.y + 0.8, { continued: true });
   doc.font('Helvetica').fillColor(MUTED).text(s.items);
 });
 
-console.log(`Page 1 ended at Y: ${doc.y} (Max printable: 807)`);
+console.log(`Page 1 ended at Y: ${doc.y} (Max printable: 809)`);
 
 // ================= PAGE 2 =================
 doc.addPage();
 
-addSectionHeader('SELECTED PROJECTS');
+addSectionHeader('SELECTED PROJECTS & FEATURED SAAS');
 
-function renderProject(name, category, tagline, bullets, tech, githubUrl, liveUrl) {
-  doc.moveDown(0.25);
+function renderProject(name, category, badgeText, tagline, bullets, tech, githubUrl, liveUrl, isHighlighted = false) {
+  doc.moveDown(0.24);
   const startY = doc.y;
+  const leftX = isHighlighted ? 44 : 40;
+  const itemContentWidth = contentWidth - (isHighlighted ? 4 : 0);
   
-  // Title & Category
-  doc.font('Helvetica-Bold').fontSize(9.5).fillColor(PRIMARY).text(`${name} — `, 40, startY, { continued: true });
-  doc.font('Helvetica').fillColor(MUTED).text(category);
+  // Line 1: Title — Category [BADGE]
+  doc.font('Helvetica-Bold').fontSize(9.2).fillColor(PRIMARY).text(name, leftX, startY, { continued: true });
+  doc.font('Helvetica').fontSize(8.5).fillColor(MUTED).text(` — ${category}`, { continued: !!badgeText });
   
-  // Tagline
+  if (badgeText) {
+    doc.font('Helvetica-Bold').fontSize(7.5).fillColor(ACCENT).text(`  [${badgeText}]`);
+  }
+  
+  // Line 2: Tagline
   if (tagline) {
-    doc.font('Helvetica-Oblique').fontSize(8).fillColor(PRIMARY).text(tagline, 40, doc.y + 1, { width: contentWidth });
+    doc.moveDown(0.12);
+    doc.font('Helvetica-Oblique').fontSize(7.8).fillColor(PRIMARY)
+       .text(tagline, leftX, doc.y, { width: itemContentWidth, lineGap: 0.8 });
   }
   
   // Bullets
   bullets.forEach(b => {
-    doc.font('Helvetica').fontSize(8).fillColor(PRIMARY)
-       .text(`• ${b}`, 48, doc.y + 1, { width: contentWidth - 8, lineGap: 1 });
+    doc.moveDown(0.12);
+    doc.font('Helvetica').fontSize(7.8).fillColor(PRIMARY)
+       .text(`• ${b}`, leftX + 8, doc.y, { width: itemContentWidth - 8, lineGap: 0.8 });
   });
   
   // Tech
-  doc.font('Helvetica-Bold').fontSize(7.5).fillColor(MUTED).text('Tech: ', 40, doc.y + 1.2, { continued: true });
+  doc.moveDown(0.15);
+  doc.font('Helvetica-Bold').fontSize(7.3).fillColor(MUTED).text('Tech: ', leftX, doc.y, { continued: true });
   doc.font('Helvetica').text(tech);
   
   // Links row
-  doc.font('Helvetica-Bold').fontSize(7.5).fillColor(MUTED).text('GitHub: ', 40, doc.y + 1, { continued: true });
+  doc.moveDown(0.12);
+  doc.font('Helvetica-Bold').fontSize(7.3).fillColor(MUTED).text('GitHub: ', leftX, doc.y, { continued: true });
   doc.font('Helvetica').fillColor(ACCENT).text(githubUrl.replace(/^https?:\/\//, ''), { link: githubUrl, continued: !!liveUrl });
   
   if (liveUrl) {
     doc.font('Helvetica').fillColor(MUTED).text('  |  ', { continued: true });
     doc.font('Helvetica-Bold').text('Live: ', { continued: true });
     doc.font('Helvetica').fillColor(ACCENT).text(liveUrl.replace(/^https?:\/\//, ''), { link: liveUrl });
-  } else {
-    doc.text('');
+  }
+  
+  const endY = doc.y + 1;
+  
+  // Left vertical accent bar for highlighted projects
+  if (isHighlighted) {
+    doc.save();
+    doc.strokeColor(ACCENT)
+       .lineWidth(2.5)
+       .moveTo(36, startY)
+       .lineTo(36, endY)
+       .stroke();
+    doc.restore();
   }
 }
 
-// 1. Naadi Loop
+// 1. Greenroom (Highlighted Flagship)
 renderProject(
-  'Naadi Loop',
-  'Care Follow-Up & Clinical Journey Platform (Hackathon Project)',
-  'A provider-verified care follow-up engine converting medical instructions into trackable care journeys—preventing patients from getting lost between prescription and recovery.',
+  'Greenroom',
+  'Festival-Management SaaS & Centralized Operating System',
+  'FLAGSHIP SAAS',
+  'An end-to-end B2B2C SaaS platform serving as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.',
   [
-    'AI-driven medical document ingestion pipeline extracting MEDICATION, TEST, REFERRAL, and FOLLOW_UP actions with strict source provenance linking.',
-    'Two mandatory human gates: Provider Verification before patient activation, and Clinical Review before closing review-bearing actions.',
-    'Rule-based care gap monitor surfacing overdue milestones, unreviewed diagnostic files, and patient help requests directly on provider triage boards.'
+    'Architected a multi-tenant data layer with PostgreSQL (Neon Serverless), Upstash Redis pub/sub, and Drizzle ORM for sub-second live scoring.',
+    'Integrated Better Auth for secure role-based access, Razorpay for financial transactions, and Inngest to orchestrate asynchronous background jobs.'
   ],
-  'React 19, Hono, tRPC, Drizzle ORM, Neon Postgres, TanStack Router, Gemini AI, Tailwind v4, TypeScript',
-  'https://github.com/swabah/naadiloop',
-  'https://naadiloop.vercel.app/'
+  'Next.js 16, React 19, PostgreSQL (Neon Serverless), Upstash Redis, Drizzle ORM, Better Auth, Razorpay, Inngest, Tailwind CSS v4',
+  'https://github.com/trizocommunity/greenroom',
+  'https://greenroomfestivals.in',
+  true
 );
 
-// 2. Haber AI
+// 2. Haber AI (Highlighted Production SaaS)
 renderProject(
   'Haber AI',
   'Multi-Tenant Pediatric Clinic Operations & Therapy SaaS',
+  'PRODUCTION SAAS',
   'A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.',
   [
     'Modular Prisma data layer partitioning clinical entities (Child, Guardian, ConsentRecord, SensoryProfile, TreatmentPlan) with strict multi-tenant isolation.',
@@ -279,27 +303,32 @@ renderProject(
   ],
   'React 19, Hono, tRPC v11, Prisma ORM, PostgreSQL, TanStack Router, Zustand, Tailwind CSS, Docker',
   'https://github.com/galamine/haber',
-  'http://app.haberspecialisto.com/'
+  'http://app.haberspecialisto.com/',
+  true
 );
 
-// 3. Greenroom
+// 3. Naadi Loop (Highlighted Hackathon Build)
 renderProject(
-  'Greenroom',
-  'Festival-Management SaaS & Centralized Operating System',
-  'An end-to-end B2B2C SaaS platform serving as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.',
+  'Naadi Loop',
+  'Care Follow-Up & Clinical Journey Platform',
+  'HACKATHON BUILD',
+  'A provider-verified care follow-up engine converting medical instructions into trackable care journeys—preventing patients from getting lost between prescription and recovery.',
   [
-    'Architected a multi-tenant data layer with PostgreSQL (Neon Serverless), Upstash Redis pub/sub, and Drizzle ORM for sub-second live scoring.',
-    'Integrated Better Auth for secure role-based access, Razorpay for financial transactions, and Inngest to orchestrate asynchronous background jobs.'
+    'AI-driven medical document ingestion pipeline extracting MEDICATION, TEST, REFERRAL, and FOLLOW_UP actions with strict source provenance linking.',
+    'Two mandatory human gates: Provider Verification before patient activation, and Clinical Review before closing review-bearing actions.',
+    'Rule-based care gap monitor surfacing overdue milestones, unreviewed diagnostic files, and patient help requests directly on provider triage boards.'
   ],
-  'Next.js 16, React 19, PostgreSQL (Neon Serverless), Upstash Redis, Drizzle ORM, Better Auth, Razorpay, Inngest, Tailwind CSS v4',
-  'https://github.com/trizocommunity/greenroom',
-  'https://greenroomfestivals.in'
+  'React 19, Hono, tRPC, Drizzle ORM, Neon Postgres, TanStack Router, Gemini AI, Tailwind v4, TypeScript',
+  'https://github.com/swabah/naadiloop',
+  'https://naadiloop.vercel.app/',
+  true
 );
 
-// 4. Mirqat Institute
+// 4. Mirqat Institute (Highlighted Bilingual Academy)
 renderProject(
   'Mirqat Institute',
   'Bilingual Qur\'an Academy Landing & Enrolment Engine',
+  'FEATURED CLIENT',
   'High-performance marketing and student enrolment website built with zero runtime client framework bloat.',
   [
     'Achieved 100/100 Google Lighthouse performance score by leveraging Astro\'s zero-JS-by-default architecture and Motion animations.',
@@ -307,33 +336,39 @@ renderProject(
   ],
   'Astro 5, TypeScript, Motion, Markdown, Somar Sans Web Fonts, Vercel',
   'https://github.com/mirqatinstitute/mirqatinstitute',
-  'https://mirqatinstitute.vercel.app'
+  'https://mirqatinstitute.vercel.app',
+  true
 );
 
-// 5. Present AI
+// 5. Royal Jet Travels (Highlighted Production PWA)
+renderProject(
+  'Royal Jet Travels',
+  'Travel Agency Platform with PWA & Cloudinary Media Pipeline',
+  'PRODUCTION PWA',
+  'Comprehensive travel booking platform featuring offline PWA capabilities and dynamic package customization.',
+  [
+    'Architected an offline-first travel booking progressive web app (PWA) with Workbox service workers and Supabase auth.',
+    'Engineered an automated Cloudinary media transformation pipeline optimizing high-resolution tour imagery for low-latency delivery.'
+  ],
+  'Next.js 16, React 19, TypeScript, Tailwind CSS v4, Supabase, Cloudinary, Workbox',
+  'https://github.com/galamine/royaljet-travels',
+  'https://royaljet-travels.vercel.app',
+  true
+);
+
+// 6. Present AI
 renderProject(
   'Present AI',
   'AI-Powered Event Asset Management & Discovery Platform',
+  null,
   null,
   [
     'Automated facial recognition pipeline matching attendee biometric profiles across 50,000+ event photos in real time.'
   ],
   'Next.js, TypeScript, Face-api.js, AWS Rekognition, Node.js, Express, PostgreSQL, Redis',
   'https://github.com/swabah/presentai',
-  'https://present-ai-psi.vercel.app'
-);
-
-// 6. Royal Jet Travels
-renderProject(
-  'Royal Jet Travels',
-  'Travel Agency Platform with PWA & Cloudinary Media Pipeline',
-  null,
-  [
-    'Comprehensive travel booking platform featuring offline PWA capabilities and dynamic package customization.'
-  ],
-  'Next.js 16, React 19, TypeScript, Tailwind CSS v4, Supabase, Cloudinary, Workbox',
-  'https://github.com/galamine/royaljet-travels',
-  'https://royaljet-travels.vercel.app'
+  'https://present-ai-psi.vercel.app',
+  false
 );
 
 // 7. IMS
@@ -341,25 +376,27 @@ renderProject(
   'IMS',
   'Centralized Institution Management System',
   null,
+  null,
   [
     'Multi-role administrative workflows, fee tracking, and academic records management with Prisma and PostgreSQL.'
   ],
   'Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma ORM',
   'https://github.com/swabah/IMS',
-  'https://ims-phi-three.vercel.app'
+  'https://ims-phi-three.vercel.app',
+  false
 );
 
 // LANGUAGES
 addSectionHeader('LANGUAGES');
-doc.moveDown(0.15);
-doc.font('Helvetica').fontSize(8.5).fillColor(PRIMARY).text('English  •  Arabic  •  Malayalam', 40, doc.y);
+doc.moveDown(0.12);
+doc.font('Helvetica').fontSize(8.2).fillColor(PRIMARY).text('English  •  Arabic  •  Malayalam', 40, doc.y);
 
 // FOOTER CALLOUT
-doc.moveDown(0.6);
+doc.moveDown(0.5);
 const footerText = 'Open to full-time engineering roles, product innovation & ambitious SaaS builds  •  ahmedswabah.dev@email.com';
-doc.font('Helvetica-Oblique').fontSize(8).fillColor(MUTED).text(footerText, 40, doc.y, { align: 'center', width: contentWidth });
+doc.font('Helvetica-Oblique').fontSize(7.8).fillColor(MUTED).text(footerText, 40, doc.y, { align: 'center', width: contentWidth });
 
-console.log(`Page 2 ended at Y: ${doc.y} (Max printable: 807)`);
+console.log(`Page 2 ended at Y: ${doc.y} (Max printable: 809)`);
 
 doc.end();
 
@@ -367,6 +404,5 @@ stream.on('finish', () => {
   if (fs.existsSync('dist')) {
     fs.copyFileSync(outputPath, distOutputPath);
   }
-  console.log('Successfully generated Ahmed-Swabah-Resume.pdf');
+  console.log('Successfully generated highlighted Ahmed-Swabah-Resume.pdf');
 });
-
