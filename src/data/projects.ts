@@ -28,12 +28,105 @@ export type CaseStudy = {
 
 export const projects: Project[] = [
   {
+    slug: "naadiloop",
+    name: "Naadi Loop",
+    description: "Built during an intensive hackathon, Naadi Loop is a provider-verified care follow-up engine converting medical instructions into trackable care journeys—preventing patients from getting lost between prescription and recovery.",
+    tech: ["React 19", "Hono", "tRPC", "Drizzle ORM", "Neon Postgres", "TanStack Router", "Gemini AI", "Tailwind v4", "TypeScript"],
+    github: "https://github.com/swabah/naadiloop",
+    live: "https://naadiloop.vercel.app/",
+    featured: true,
+    caseStudy: {
+      overview: "Engineered during an intensive hackathon sprint, Naadi Loop is a specialized care follow-up platform designed to prevent patients from falling through the cracks between receiving clinical instructions and completing recovery. Rather than attempting to serve as a monolithic Electronic Health Record (EHR) system, Naadi Loop focuses exclusively on the critical post-visit transition: extracting structured care actions from discharge summaries, prescriptions, and lab referrals, enforcing mandatory provider-in-the-loop verification, and driving deterministic loop closure until every medicine, lab test, report, and clinical review is definitively resolved.",
+      problem: "Following a clinical consultation or hospital discharge, patients leave with instructions fragmented across paper prescriptions, discharge summaries, physical lab slips, and verbal advice. Managing this multi-step journey falls entirely on the patient alone. Concurrently, healthcare providers operate in complete blindness—possessing zero visibility into whether prescribed lab tests were taken, specialist referrals were attended, or abnormal diagnostic reports were ever reviewed. This care coordination breakdown leads to silent treatment abandonment, delayed interventions, and preventable readmissions.",
+      solution: "Architected and built a high-performance, full-stack TypeScript monorepo combining AI-assisted document extraction with deterministic state-machine governance. Engineered with Hono, tRPC, React 19, and Drizzle ORM on Neon Postgres. The platform establishes two non-negotiable human gates: (1) Mandatory Provider Verification before any extracted care plan becomes visible to the patient, ensuring zero autonomous AI risk; and (2) Clinical Report Review before any test-bearing action can reach terminal closure. For patients, the interface transforms complex medical jargon into a single, intuitive next-step timeline with QR code verification and one-tap progress tracking.",
+      challenges: [
+        "Designing an air-gapped, zero-hallucination AI extraction pipeline with Gemini 3.5 Flash Lite that strictly enforces source sentence provenance and schema validation before human review",
+        "Architecting a deterministic, finite state-machine lifecycle (PENDING → DUE → COMPLETED → AWAITING_REVIEW → REVIEWED → CLOSED) where completion alone cannot close review-bearing actions",
+        "Building an end-to-end type-safe monorepo linking Hono server endpoints, Drizzle PostgreSQL queries, and React 19 client components via tRPC without code duplication",
+        "Implementing rule-based care gap detection engines that flag overdue actions, stalled reports, and patient help requests without reliance on fragile statistical heuristics",
+        "Designing high-clarity dual user experiences: an actionable command dashboard for providers and a friction-free, jargon-free mobile journey for patients",
+        "Extracting structured text from complex digital PDFs on both client and server while maintaining strict provenance mapping to raw source documents"
+      ],
+      techStack: {
+        frontend: ["React 19", "TanStack Router", "TanStack Query", "tRPC Client", "Tailwind CSS v4", "Radix UI", "PDF.js", "HTML5-QRCode"],
+        backend: ["Hono 4", "tRPC v11", "Node.js", "Drizzle ORM", "Neon Serverless Postgres", "Zod", "JWT Auth"],
+        ai: ["Google Gemini 3.5 Flash Lite", "Structured JSON Schema Extraction", "Provenance Verification Engine"],
+        tools: ["pnpm Workspaces", "Biome", "Vite 7", "Docker", "Render", "TypeScript 5.9"]
+      },
+      features: [
+        "AI-Powered Medical Document Ingestion: Extracts structured MEDICATION, TEST, REFERRAL, and FOLLOW_UP actions from discharge summaries with strict provenance linking",
+        "Mandatory Provider Verification Gate: Extracted actions remain quarantined in draft status until explicitly reviewed, adjusted, and activated by a clinician",
+        "Deterministic Loop Closure Engine: Actions require both patient completion and provider diagnostic sign-off before reaching final closure",
+        "Jargon-Free Patient Next Step: Distills clinical orders into an immediate, prioritized next action and clean timeline with multi-language readiness",
+        "Diagnostic Report Upload & Review: Patients upload lab results directly against test actions, triggering instant provider review queues",
+        "Rule-Based Care Gap Monitor: Surfaces overdue milestones, unreviewed diagnostic files, and patient help requests directly on provider triage boards",
+        "QR Code Patient Handshake: Facilitates frictionless point-of-care patient discovery and check-ins via generated QR codes",
+        "Full Type-Safe Monorepo Architecture: End-to-end typed contract spanning database schema, tRPC routers, and React frontend components"
+      ],
+      results: [
+        "Eliminated care-journey drops by enforcing two-sided accountability across patient completion and clinical sign-off",
+        "Under 10-second automated extraction of structured medical action plans from unstructured discharge summaries",
+        "100% human-verified activation preventing unvetted AI hallucinations from ever reaching patients",
+        "Sub-second tRPC query performance with unified end-to-end TypeScript types across the monorepo",
+        "Zero-latency operational alert surfacing for overdue tests and unreviewed lab reports via deterministic rules"
+      ],
+      timeline: "Hackathon Build / 2026",
+      role: "Full Stack Architect & System Designer"
+    }
+  },
+  {
+    slug: "haber-ai",
+    name: "Haber AI",
+    description: "A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.",
+    tech: ["React 19", "Hono", "tRPC v11", "Prisma", "PostgreSQL", "TanStack Router", "Zustand", "Tailwind CSS", "Docker"],
+    github: "https://github.com/galamine/haber",
+    live: "http://app.haberspecialisto.com/",
+    featured: true,
+    caseStudy: {
+      overview: "Haber AI is an enterprise-grade clinic operations and therapy management SaaS architected for child-development and pediatric therapy centers. The platform digitizes and unifies the entire developmental therapy lifecycle—from child intake and DPDP-compliant multi-tier guardian consent to standardized clinical assessments (Sensory Profiles, developmental milestones), individualized treatment planning, room scheduling, and live therapy-game sessions. Designed as a type-safe TypeScript monorepo with strict multi-tenant isolation, Haber bridges clinical workflows with interactive therapy-game telemetry to track child progress with clinical rigor.",
+      problem: "Pediatric therapy clinics manage complex, highly sensitive workflows involving multiple specialists (occupational therapists, speech therapists, clinical psychologists) and anxious guardians. Traditional clinic operations depend on paper intake files, physical consent forms, fragmented spreadsheets for room scheduling, and subjective session notes with zero objective data. Furthermore, keeping young children engaged during repetitive therapy routines is notoriously challenging, while compliance with emerging data privacy laws (such as India's DPDP Act) requires strict consent tracking, audit trails, and data isolation that legacy systems completely lack.",
+      solution: "Architected a production-grade multi-tenant clinical SaaS platform powered by Hono, tRPC, React 19, and Prisma on PostgreSQL with modular schema architecture. Built a robust RBAC model enforcing tenant-scoped permissions across Super Admins, Clinic Admins, Therapists, and Staff. Integrated a bidirectional webhook engine connecting live therapy games with clinical session records—capturing real-time motor, cognitive, and sensory engagement metrics. Engineered multi-tier digital consent capturing treatment, data processing, and image permissions with cryptographic audit trails, alongside automated session timeout daemons and longitudinal sensory development graphs.",
+      challenges: [
+        "Designing a modular Prisma data layer partitioning complex clinical entities (Child, Guardian, ConsentRecord, SensoryProfile, TreatmentPlan, TherapySession) while enforcing strict multi-tenant isolation",
+        "Architecting a secure, low-latency webhook ingestion pipeline for external therapy games to report start/completion telemetry and engagement metrics into active session dashboards",
+        "Implementing India DPDP (Digital Personal Data Protection) compliant data handling with granular consent management, localized data retention, and immutable audit logging",
+        "Building a zero-leak multi-role authentication system with OTP verification, refresh token rotation, session reuse detection, and clinic-code validation",
+        "Designing a high-density, accessible UI supporting multi-specialist clinical charting, sensory room allocation, and real-time therapist scheduling without UI lag",
+        "Maintaining seamless end-to-end type safety across Hono HTTP hosts, tRPC v11 routers, and TanStack Router client applications without code duplication"
+      ],
+      techStack: {
+        frontend: ["React 19", "TanStack Router", "TanStack Query", "tRPC Client", "Zustand", "Tailwind CSS", "Radix UI / shadcn", "Lucide Icons"],
+        backend: ["Hono 4 (Node.js)", "tRPC v11", "Prisma ORM (Modular Schema)", "PostgreSQL", "Zod", "JWT Auth (OTP + Rotation)", "Cloudinary", "Resend"],
+        tools: ["pnpm Workspaces", "Docker", "Biome", "Vite", "TypeScript 5.9", "Turborepo / Better-T-Stack"]
+      },
+      features: [
+        "Multi-Tenant Clinic Administration: Hierarchical role-based access control (Super Admin, Clinic Admin, Therapist, Staff) with clinic-code isolation and room management",
+        "Pediatric Patient Intake & DPDP Consent: Captures detailed medical histories, OP identifiers, and multi-tier guardian consent (treatment, data processing, media) with audit logging",
+        "Clinical Assessment & Sensory Profiling: Standardized initial clinical intake assessments and sensory profile evaluations with automated milestone scoring",
+        "Treatment Plan & Goal Prescriptions: Long-term and short-term goal tracking with milestone adherence timelines and therapy-game assignments",
+        "Interactive Therapy-Game Telemetry: Webhook-driven integration with external therapeutic games logging real-time motor skills, attention span, and completion metrics",
+        "Session Management & Auto-Timeout: Real-time room and therapist session scheduler with automated timeout guards for stalled in-progress sessions",
+        "Clinical Dashboards & Compliance Alerts: Proactive tracking of pending session notes, overdue child developmental reviews, and room utilization",
+        "Strict Security & Token Rotation: OTP-based login, cryptographically hashed refresh tokens, session replay detection, and tenant-scoped middleware"
+      ],
+      results: [
+        "Streamlined multi-specialist pediatric intake and eliminated paper consent workflows across clinic operations",
+        "Automated real-time therapy game metric ingestion, providing objective clinical progress indicators for therapists and parents",
+        "Enforced 100% tenant data isolation and DPDP regulatory compliance across all child and guardian records",
+        "Sub-second clinical query responses powered by tRPC v11 and optimized modular Prisma PostgreSQL indexing",
+        "Zero-latency session status synchronization with automated background timeout monitoring"
+      ],
+      timeline: "Production SaaS / 2026",
+      role: "Full Stack Architect & Backend Engineer"
+    }
+  },
+  {
     slug: "greenroom",
     name: "Greenroom",
     description: "An end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.",
     tech: ["Next.js 16", "React 19", "PostgreSQL", "Upstash Redis", "Drizzle ORM", "Better Auth", "Razorpay", "Inngest", "Tailwind v4"],
     github: "https://github.com/trizocommunity/greenroom",
-    live: "https://trizo-greenroom.vercel.app",
+    live: "https://greenroomfestivals.in",
     featured: true,
     caseStudy: {
       overview: "Greenroom is an end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments. It streamlines festival operations from pre-event registrations to real-time on-stage scoring, live leaderboards, and automated graphic poster generation.",
@@ -73,6 +166,50 @@ export const projects: Project[] = [
       ],
       timeline: "Production SaaS",
       role: "Full Stack Engineer"
+    }
+  },
+  {
+    slug: "mirqat-institute",
+    name: "Mirqat Institute",
+    description: "A high-performance, bilingual marketing and student enrolment platform for an online Qur'an academy—built with Astro, Motion, and zero-JS client architecture.",
+    tech: ["Astro", "TypeScript", "Motion", "Tailwind CSS", "Markdown", "Vercel", "SEO / Schema.org"],
+    github: "https://github.com/mirqatinstitute/mirqatinstitute",
+    live: "https://mirqatinstitute.vercel.app",
+    featured: true,
+    caseStudy: {
+      overview: "Mirqat Institute is a modern, high-performance web platform engineered for an online Qur'an-learning academy based in Kollam, Kerala. Designed to showcase 1-on-1 live interactive classes, structured curricula (Noorani Qaida, Tajweed, Hifz, and Quranic Arabic), faculty credentials, and flexible pricing tiers, the platform converts prospective students and parents through frictionless, pre-formulated WhatsApp enrolment flows. Built with Astro's static-site architecture and zero runtime framework bloat, the site achieves near-instant load speeds, exceptional SEO indexability, and full bilingual localization across English and Malayalam.",
+      problem: "Online educational academies frequently suffer from bloated CMS templates and slow loading times that drive high drop-off rates on mobile devices. Traditional forms and checkout gateways also introduce unnecessary friction for global diaspora families (spanning India, Middle East, UK, and US) who overwhelmingly prefer direct conversational communication. The academy required a blazing-fast, culturally authentic digital presence that clearly presents course progression, supports regional Malayalam audiences, and streamlines admissions directly into WhatsApp.",
+      solution: "Architected a lean, content-driven static website using Astro 5, TypeScript, and Motion. Course syllabi and learning articles are managed via Astro Content Collections with strictly typed Markdown frontmatter. Reusable components structure the experience into course ladders, pricing matrices, faculty profiles, and interactive FAQs. Implemented client-side vanilla TypeScript modules that dynamically assemble personalized WhatsApp enquiry links based on selected courses and schedule preferences. Integrated comprehensive JSON-LD structured data (Course, FAQPage, BreadcrumbList) and self-hosted dual-script web fonts (Somar Sans Latin + Arabic) for fast, cohesive typography.",
+      challenges: [
+        "Achieving a 100/100 Google Lighthouse performance score by leveraging Astro's zero-JS-by-default architecture while delivering rich scroll animations via Motion",
+        "Engineering seamless bilingual content routing and localization across English and Malayalam without duplicating layout architecture",
+        "Self-hosting and subsetting custom dual-script typography (Somar Sans Latin & Arabic) to prevent Flash of Unstyled Text (FOUT) while preserving authentic Arabic calligraphic aesthetics",
+        "Designing an accessible WhatsApp enrolment pipeline with dynamic message formulation, live preview validation, and non-intrusive floating CTA triggers",
+        "Building extensive JSON-LD structured data schemas for automated search engine Rich Results across Courses, FAQs, and Educational Breadcrumbs"
+      ],
+      techStack: {
+        frontend: ["Astro 5 (SSG)", "TypeScript", "Motion", "Vanilla JS Scripts", "Global Modern CSS", "Somar Sans Web Fonts"],
+        backend: ["Astro Content Collections", "Markdown / Frontmatter", "Static Site Generation", "Node.js 22.x"],
+        tools: ["Vercel Edge Network", "@astrojs/sitemap", "Lighthouse CI", "Fontsource", "Git / GitHub Actions"]
+      },
+      features: [
+        "Zero-JS Static Core: Blazing-fast page loads with 100% pre-rendered HTML and minimal, isolated client scripts",
+        "Bilingual English & Malayalam Architecture: Fully localized landing pages and course guides tailored to regional and diaspora families",
+        "Dynamic WhatsApp Enrolment Funnel: Pre-formulated enquiry generator that binds selected courses and time slots into conversational messaging",
+        "Interactive Course & Level Picker: Structured learning ladder guiding students from beginner Qaida to advanced Hifz and Tajweed certification",
+        "Rich Structured Data (SEO): Complete JSON-LD implementation (Course, FAQPage, ItemList, BreadcrumbList) for enhanced Google Search Rich Results",
+        "Accessible Motion & Parallax: Scroll-triggered staggered reveals, count-up metric counters, and ladder animations with automatic 'prefers-reduced-motion' fallbacks",
+        "Self-Hosted Dual-Script Typography: High-elegance Somar Sans Latin/Arabic font pairing with zero third-party Google Fonts requests",
+        "Centralized Site Config: Single source of truth in TypeScript for plans, pricing, FAQs, metrics, and teacher directories"
+      ],
+      results: [
+        "Near-instant sub-second initial page load times across low-bandwidth 3G/4G mobile networks",
+        "100/100 Lighthouse performance, accessibility, best practices, and SEO benchmarks",
+        "Significantly increased student enquiry conversions via direct, pre-filled WhatsApp conversational onboarding",
+        "Eliminated hosting infrastructure overhead and database maintenance through static edge deployment on Vercel"
+      ],
+      timeline: "2 weeks / 2026",
+      role: "Frontend Architect & Performance Engineer"
     }
   },
   {

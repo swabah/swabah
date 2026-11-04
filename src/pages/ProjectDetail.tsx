@@ -295,7 +295,7 @@ const ProjectDetail = () => {
 									whileInView={{ opacity: 1, y: 0 }}
 									viewport={{ once: true }}
 									transition={{ delay: i * 0.1 }}
-									key={feature.length}
+									key={`feature-${i}`}
 									className="p-6 rounded-2xl border border-border/50 bg-card/20 hover:bg-card/40 transition-colors flex gap-4"
 								>
 									<CheckCircle2 className="h-6 w-6 text-primary flex-shrink-0" />
@@ -328,9 +328,9 @@ const ProjectDetail = () => {
 									Results Delivered
 								</h3>
 								<ul className="space-y-4 relative z-10">
-									{results.map((result) => (
+									{results.map((result, i) => (
 										<li
-											key={result.length}
+											key={`result-${i}`}
 											className="flex items-start gap-4 text-lg text-foreground/90 font-medium"
 										>
 											<span className="mt-2 h-2 w-2 rounded-full bg-primary flex-shrink-0 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
@@ -346,9 +346,9 @@ const ProjectDetail = () => {
 									Overcoming Challenges
 								</h3>
 								<ul className="space-y-3">
-									{challenges.map((challenge) => (
+									{challenges.map((challenge, i) => (
 										<li
-											key={challenge.length}
+											key={`challenge-${i}`}
 											className="flex items-start gap-3 text-muted-foreground"
 										>
 											<div className="mt-2 w-1.5 h-1.5 rounded-sm bg-muted-foreground/50 flex-shrink-0" />
