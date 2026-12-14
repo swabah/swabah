@@ -28,42 +28,223 @@ export type CaseStudy = {
 
 export const projects: Project[] = [
   {
-    slug: "finsight-ai",
-    name: "FinSight AI",
-    description: "A RAG-driven personal finance manager combining a modern web dashboard with Retrieval-Augmented Generation so you can converse with your financial data, auto-categorize transactions, and generate live visual analytics.",
-    tech: ["React", "Node.js", "Express.js", "Bun", "MongoDB Atlas", "LangChain", "Gemini 2.5 Pro", "Tailwind CSS", "Chart.js"],
-    github: "https://github.com/swabah/FINSIGHT-AI",
-    live: "https://finsight-ai-frontend-ivory.vercel.app/",
+    slug: "haber-ai",
+    name: "Haber AI",
+    description: "A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.",
+    tech: ["React 19", "Hono", "tRPC v11", "Prisma", "PostgreSQL", "TanStack Router", "Zustand", "Tailwind CSS", "Docker"],
+    live: "http://app.haberspecialisto.com/",
+    featured: true,
     caseStudy: {
-      overview: "FinSight AI is a next-generation personal finance manager built to move beyond standard spreadsheet tracking. By combining a modern React dashboard with Retrieval-Augmented Generation (RAG) powered by Gemini 2.5 Pro and LangChain, FinSight AI lets users ask natural-language questions about their own financial data—such as monthly food spend or savings progress—and receive personalized insights or trigger autonomous actions.",
-      problem: "Traditional personal finance trackers rely on manual spreadsheet entry and rigid filters, making it tedious to extract quick answers about spending habits or cash-flow trends. Meanwhile, generic AI chatbots lack access to personal transaction history and risk hallucinating numbers when not grounded in verified user data.",
-      solution: "Architected a 3-tier MERN monorepo accelerated by Bun on the backend and Vite on the frontend. Integrated MongoDB Atlas Vector Search with LangChain and Gemini embeddings (`gemini-embedding-001`) so every AI response is strictly grounded in user-scoped vector similarity retrieval. Added autonomous tool-style capabilities allowing the assistant to parse natural language to log expenses, query balances, and render native Chart.js visualizations on the fly.",
+      overview: "Haber AI is an enterprise-grade clinic operations and therapy management SaaS architected for child-development and pediatric therapy centers. The platform digitizes and unifies the entire developmental therapy lifecycle—from child intake and DPDP-compliant multi-tier guardian consent to standardized clinical assessments (Sensory Profiles, developmental milestones), individualized treatment planning, room scheduling, and live therapy-game sessions. Designed as a type-safe TypeScript monorepo with strict multi-tenant isolation, Haber bridges clinical workflows with interactive therapy-game telemetry to track child progress with clinical rigor.",
+      problem: "Pediatric therapy clinics manage complex, highly sensitive workflows involving multiple specialists (occupational therapists, speech therapists, clinical psychologists) and anxious guardians. Traditional clinic operations depend on paper intake files, physical consent forms, fragmented spreadsheets for room scheduling, and subjective session notes with zero objective data. Furthermore, keeping young children engaged during repetitive therapy routines is notoriously challenging, while compliance with emerging data privacy laws (such as India's DPDP Act) requires strict consent tracking, audit trails, and data isolation that legacy systems completely lack.",
+      solution: "Architected a production-grade multi-tenant clinical SaaS platform powered by Hono, tRPC, React 19, and Prisma on PostgreSQL with modular schema architecture. Built a robust RBAC model enforcing tenant-scoped permissions across Super Admins, Clinic Admins, Therapists, and Staff. Integrated a bidirectional webhook engine connecting live therapy games with clinical session records—capturing real-time motor, cognitive, and sensory engagement metrics. Engineered multi-tier digital consent capturing treatment, data processing, and image permissions with cryptographic audit trails, alongside automated session timeout daemons and longitudinal sensory development graphs.",
       challenges: [
-        "Eliminating AI hallucinations by strictly grounding Gemini 2.5 Pro responses in retrieved personal transaction history via MongoDB Atlas Vector Search",
-        "Enforcing strict multi-user data isolation so every vector similarity query is scoped exclusively to the authenticated user ID",
-        "Enabling natural-language actions that safely parse user prompts to add expenses, query balances, and render native Chart.js components dynamically",
-        "Supporting batch transaction uploads with intelligent auto-categorization and robust validation across a unified NPM Workspaces monorepo"
+        "Designing a modular Prisma data layer partitioning complex clinical entities (Child, Guardian, ConsentRecord, SensoryProfile, TreatmentPlan, TherapySession) while enforcing strict multi-tenant isolation",
+        "Architecting a secure, low-latency webhook ingestion pipeline for external therapy games to report start/completion telemetry and engagement metrics into active session dashboards",
+        "Implementing India DPDP (Digital Personal Data Protection) compliant data handling with granular consent management, localized data retention, and immutable audit logging",
+        "Building a zero-leak multi-role authentication system with OTP verification, refresh token rotation, session reuse detection, and clinic-code validation",
+        "Designing a high-density, accessible UI supporting multi-specialist clinical charting, sensory room allocation, and real-time therapist scheduling without UI lag",
+        "Maintaining seamless end-to-end type safety across Hono HTTP hosts, tRPC v11 routers, and TanStack Router client applications without code duplication"
       ],
       techStack: {
-        frontend: ["React.js", "Vite", "Tailwind CSS", "Base UI", "Chart.js", "React Router"],
-        backend: ["Node.js", "Express.js", "Bun", "MongoDB Atlas (Storage + Vector Store)", "Mongoose ODM", "JWT Auth", "bcryptjs"],
-        ai: ["Gemini 2.5 Pro", "Gemini Embedding (gemini-embedding-001)", "LangChain", "@langchain/google-genai", "RAG Pipeline"],
-        tools: ["NPM Workspaces", "Concurrently", "Render", "Vercel"]
+        frontend: ["React 19", "TanStack Router", "TanStack Query", "tRPC Client", "Zustand", "Tailwind CSS", "Radix UI / shadcn", "Lucide Icons"],
+        backend: ["Hono 4 (Node.js)", "tRPC v11", "Prisma ORM (Modular Schema)", "PostgreSQL", "Zod", "JWT Auth (OTP + Rotation)", "Cloudinary", "Resend"],
+        tools: ["pnpm Workspaces", "Docker", "Biome", "Vite", "TypeScript 5.9", "Turborepo / Better-T-Stack"]
       },
       features: [
-        "Context-Aware AI Chatbot (RAG): Grounded in personal transaction history via vector similarity search with zero hallucinated numbers",
-        "Autonomous AI Actions: Natural-language expense logging, balance queries, and on-demand chart rendering",
-        "Smart Transaction Management: Full CRUD for income and expenses, intelligent auto-categorization, and batch uploading with validation",
-        "Real-Time Visual Analytics: Dynamic Chart.js pie charts for category breakdowns and bar graphs for monthly cash-flow trends",
-        "Bank-Grade Security: Stateless JWT authentication, bcryptjs password hashing, and user-scoped vector search isolation"
+        "Multi-Tenant Clinic Administration: Hierarchical role-based access control (Super Admin, Clinic Admin, Therapist, Staff) with clinic-code isolation and room management",
+        "Pediatric Patient Intake & DPDP Consent: Captures detailed medical histories, OP identifiers, and multi-tier guardian consent (treatment, data processing, media) with audit logging",
+        "Clinical Assessment & Sensory Profiling: Standardized initial clinical intake assessments and sensory profile evaluations with automated milestone scoring",
+        "Treatment Plan & Goal Prescriptions: Long-term and short-term goal tracking with milestone adherence timelines and therapy-game assignments",
+        "Interactive Therapy-Game Telemetry: Webhook-driven integration with external therapeutic games logging real-time motor skills, attention span, and completion metrics",
+        "Session Management & Auto-Timeout: Real-time room and therapist session scheduler with automated timeout guards for stalled in-progress sessions",
+        "Clinical Dashboards & Compliance Alerts: Proactive tracking of pending session notes, overdue child developmental reviews, and room utilization",
+        "Strict Security & Token Rotation: OTP-based login, cryptographically hashed refresh tokens, session replay detection, and tenant-scoped middleware"
       ],
       results: [
-        "Built a complete 3-tier RAG finance platform with user-scoped MongoDB Atlas Vector Search",
-        "Unified frontend and backend development in an NPM Workspaces monorepo with Bun-accelerated API execution",
-        "Delivered instant conversational insights and dynamic Chart.js visualizations directly from natural-language prompts"
+        "Streamlined multi-specialist pediatric intake and eliminated paper consent workflows across clinic operations",
+        "Automated real-time therapy game metric ingestion, providing objective clinical progress indicators for therapists and parents",
+        "Enforced tenant-scoped data isolation and DPDP consent tracking across child and guardian records",
+        "Fast, type-safe clinical queries powered by tRPC v11 and modular Prisma PostgreSQL indexing",
+        "Reliable session status synchronization with automated background timeout guards"
       ],
-      timeline: "BCA Academic Project (IGNOU) / 2026",
-      role: "Full Stack & AI Engineer"
+      timeline: "Production SaaS / 2026",
+      role: "Full Stack Architect & Backend Engineer"
+    }
+  },
+  {
+    slug: "greenroom",
+    name: "Greenroom",
+    description: "An end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.",
+    tech: ["Next.js 16", "React 19", "PostgreSQL", "Upstash Redis", "Drizzle ORM", "Better Auth", "Razorpay", "Inngest", "Tailwind v4"],
+    live: "https://greenroomfestivals.in",
+    featured: true,
+    caseStudy: {
+      overview: "Greenroom is an end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments. It streamlines festival operations from pre-event registrations to real-time on-stage scoring, live leaderboards, and automated graphic poster generation.",
+      problem: "Festival management involves complex, fast-paced coordination across dozens of stages, hundreds of events, and thousands of participants. Traditional workflows rely on error-prone paper marksheets, disjointed spreadsheets, manual score tallying, and bottlenecked graphic design for winner announcements. Organizers require a single source of truth with real-time sync, resilient offline capabilities, and enterprise-grade multi-tenancy.",
+      solution: "Architected and engineered a comprehensive, production-grade festival management SaaS. Frontend: Built a highly interactive, accessible, and animated UI using Next.js 16, React 19, Tailwind CSS v4, and Radix UI. Backend & Data: Architected a scalable, type-safe data layer with PostgreSQL (Neon Serverless), Upstash Redis, and Drizzle ORM. Core Systems: Integrated Better Auth for secure role-based access, Razorpay for seamless financial transactions, and Inngest to orchestrate asynchronous background jobs (ticket generation, bulk emails via Resend). DevOps: Established robust CI/CD pipelines deploying to Vercel, with comprehensive testing via Vitest and localized staging using Docker.",
+      challenges: [
+        "Architecting a multi-tenant data layer with pooled Neon PostgreSQL connections and strict tenant isolation",
+        "Building a real-time live scoring pipeline using Server-Sent Events (SSE) and Upstash Redis pub/sub",
+        "Developing an in-browser vector canvas design studio (Konva) with smart snap guides and automated data binding",
+        "Implementing offline-first PWA resilience with Serwist service workers for high-density venue auditoriums",
+        "Managing complex asynchronous workflows (ticket generation, bulk CSV onboarding, Cloudinary transformations) via Inngest queues",
+        "Enforcing role-based access control (RBAC) across Super Admin, Event Organizers, Stage Managers, and PIN-authenticated Judges"
+      ],
+      techStack: {
+        frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Radix UI", "Framer Motion", "Konva", "Serwist (PWA)"],
+        backend: ["PostgreSQL (Neon Serverless)", "Drizzle ORM", "Upstash Redis", "Server-Sent Events (SSE)", "Better Auth"],
+        tools: ["Inngest", "Razorpay", "Resend", "Cloudinary", "Vercel", "Docker", "Vitest", "Biome"]
+      },
+      features: [
+        "Multi-tenant festival architecture with wildcard custom apex domain routing",
+        "Interactive, accessible, and animated UI with Next.js 16 and Tailwind CSS v4",
+        "Role-based access control with Better Auth (2FA, Email OTP) and judge PIN sessions",
+        "Real-time on-stage judge scoring console with blind evaluation lottery system",
+        "Live public scoreboards and leaderboards updated via Server-Sent Events (SSE)",
+        "In-browser vector poster and certificate design studio with automated winner data injection",
+        "Asynchronous background job orchestration with Inngest (bulk ticket generation, email queues)",
+        "Seamless financial checkout and tier subscriptions via Razorpay integration",
+        "Offline-ready PWA with QR code canteen and entry checkpoint verification"
+      ],
+      results: [
+        "Reduced festival result publication and scoring tally time from hours to under 5 seconds",
+        "Replaced paper-based marksheets and manual tallying across multi-stage festival operations",
+        "Zero-downtime offline scoring resilience during live auditoriums and venue connectivity drops",
+        "Automated 1-click winner poster generation, eliminating design bottlenecks during live events",
+        "Type-safe multi-tenant data layer supporting multi-stage schedules, competitors, and judges",
+        "Robust automated test coverage and streamlined CI/CD deploying to Vercel"
+      ],
+      timeline: "Production SaaS",
+      role: "Full Stack Engineer"
+    }
+  },
+  {
+    slug: "meemloo",
+    name: "Meemloo",
+    description: "From roll call to progress reports, your academy in one place. A multi-tenant academic operations platform for Quran academies and tuition centres—managing people, programme offerings, admissions, teaching groups, classes, attendance, and individual learning evidence.",
+    tech: ["React 19", "Hono", "tRPC", "Prisma", "PostgreSQL", "HeroUI v3", "Tailwind v4", "TanStack Router", "Zustand", "Electron"],
+    live: "https://meemloo.vercel.app/",
+    featured: true,
+    caseStudy: {
+      overview: "Meemloo is a multi-tenant academic operations application built for Quran academies and tuition centres. With the academy as the tenant boundary and branches and academic years providing operating context, an institution can manage its people, versioned programme offerings, admissions, dated batch memberships, daily classes, attendance, and individual learning evidence in one unified workspace.",
+      problem: "Quran academies and tuition centres often juggle disconnected spreadsheets, chat groups, and manual registers to track multi-programme student enrollments, batch transfers, faculty assignments, daily attendance, and individual mastery or retention observations—leaving administrators, teachers, students, and guardians without a single, reliable source of truth.",
+      solution: "Architected a pnpm and Turborepo monorepo featuring a React 19, HeroUI v3, Tailwind v4, TanStack Router/Query, and Zustand web client (with PWA support and an Electron desktop shell) backed by a Hono, tRPC, and Zod API over a 71-model Prisma PostgreSQL schema. Built strict role-based and resource-scoped access across SUPER_ADMIN, OWNER, ADMIN, FACULTY, STUDENT, and GUARDIAN roles, separating permanent academy identities from independent programme enrollments and dated batch allocations.",
+      challenges: [
+        "Modeling independent programme enrollments and dated batch memberships so transferring a student between batches (e.g., Hifz) preserves historical learning evidence and never disrupts parallel enrollments (e.g., Mathematics)",
+        "Enforcing server-side multi-tenant ownership and contextual permission boundaries across 6 roles (SUPER_ADMIN, OWNER, ADMIN, FACULTY, STUDENT, GUARDIAN) and 27 tRPC API namespaces",
+        "Supporting dual authentication flows—adult email OTP and student academy-code/username/PIN login—where student academic identity does not depend on having a login",
+        "Coordinating daily teaching workflows (readiness, explicit scheduling, proposal publication, attendance review, and Quran passage / tuition scoring) alongside verified guardian access and in-app notification delivery"
+      ],
+      techStack: {
+        frontend: ["React 19", "HeroUI v3", "Tailwind CSS v4", "TanStack Router", "TanStack Query", "Zustand", "tRPC Client", "PWA"],
+        backend: ["Hono", "tRPC", "Zod", "Prisma ORM (71 Models)", "PostgreSQL", "Redis", "In-App Notification Worker"],
+        tools: ["pnpm Workspaces", "Turborepo", "Electron", "Docker Compose", "Vercel", "Render", "CSV/XLSX Import"]
+      },
+      features: [
+        "Multi-Tenant Academy & Branch Structure: Academy boundary with branches, academic years, terms, branding, and an owner-only Go Live action",
+        "People, Admissions & Bulk Intake: Permanent student/faculty records, verified guardian linking, offering admission windows, and durable CSV/XLSX imports",
+        "Versioned Programmes & Batch Allocations: Catalogue/levels, published curriculum/rubric/policy versions, independent enrollments, and dated batch memberships",
+        "Daily Teaching & Class Lifecycle: Today view, explicit scheduling, proposal publication, attendance review, and finalized academic records",
+        "Individual Learning Evidence: Learning plans, targets, Quran passages, tuition scoring, assessment revisions, and historical mastery vs. retention observations",
+        "Member Portal, Reports & Inbox: Scoped schedules and published snapshots for students/guardians, CSV exports, audit history, and in-app notifications"
+      ],
+      results: [
+        "Unified 71 Prisma models and 27 tRPC API namespaces into a single multi-tenant academic operations workspace",
+        "Preserved full historical learning evidence across batch transfers and multi-programme enrollments",
+        "Delivered web, PWA, and Electron desktop packaging with clear role-based and resource-scoped server authorization"
+      ],
+      timeline: "v1 Multi-Tenant Platform / 2026",
+      role: "Full Stack Architect & Engineer"
+    }
+  },
+  {
+    slug: "mirqat-institute",
+    name: "Mirqat Institute",
+    description: "A high-performance, bilingual marketing and student enrolment platform for an online Qur'an academy—built with Astro, Motion, and zero-JS client architecture.",
+    tech: ["Astro", "TypeScript", "Motion", "Tailwind CSS", "Markdown", "Vercel", "SEO / Schema.org"],
+    live: "https://mirqatinstitute.vercel.app",
+    featured: true,
+    caseStudy: {
+      overview: "Mirqat Institute is a modern, high-performance web platform engineered for an online Qur'an-learning academy based in Kollam, Kerala. Designed to showcase 1-on-1 live interactive classes, structured curricula (Noorani Qaida, Tajweed, Hifz, and Quranic Arabic), faculty credentials, and flexible pricing tiers, the platform converts prospective students and parents through frictionless, pre-formulated WhatsApp enrolment flows. Built with Astro's static-site architecture and zero runtime framework bloat, the site achieves near-instant load speeds, exceptional SEO indexability, and full bilingual localization across English and Malayalam.",
+      problem: "Online educational academies frequently suffer from bloated CMS templates and slow loading times that drive high drop-off rates on mobile devices. Traditional forms and checkout gateways also introduce unnecessary friction for global diaspora families (spanning India, Middle East, UK, and US) who overwhelmingly prefer direct conversational communication. The academy required a blazing-fast, culturally authentic digital presence that clearly presents course progression, supports regional Malayalam audiences, and streamlines admissions directly into WhatsApp.",
+      solution: "Architected a lean, content-driven static website using Astro 5, TypeScript, and Motion. Course syllabi and learning articles are managed via Astro Content Collections with strictly typed Markdown frontmatter. Reusable components structure the experience into course ladders, pricing matrices, faculty profiles, and interactive FAQs. Implemented client-side vanilla TypeScript modules that dynamically assemble personalized WhatsApp enquiry links based on selected courses and schedule preferences. Integrated comprehensive JSON-LD structured data (Course, FAQPage, BreadcrumbList) and self-hosted dual-script web fonts (Somar Sans Latin + Arabic) for fast, cohesive typography.",
+      challenges: [
+        "Delivering fast initial page loads using Astro's zero-JS-by-default architecture alongside smooth Motion scroll animations",
+        "Engineering seamless bilingual content routing and localization across English and Malayalam without duplicating layout architecture",
+        "Self-hosting and subsetting custom dual-script typography (Somar Sans Latin & Arabic) to prevent Flash of Unstyled Text (FOUT) while preserving authentic Arabic calligraphic aesthetics",
+        "Designing an accessible WhatsApp enrolment pipeline with dynamic message formulation, live preview validation, and non-intrusive floating CTA triggers",
+        "Building extensive JSON-LD structured data schemas for automated search engine Rich Results across Courses, FAQs, and Educational Breadcrumbs"
+      ],
+      techStack: {
+        frontend: ["Astro 5 (SSG)", "TypeScript", "Motion", "Vanilla JS Scripts", "Global Modern CSS", "Somar Sans Web Fonts"],
+        backend: ["Astro Content Collections", "Markdown / Frontmatter", "Static Site Generation", "Node.js 22.x"],
+        tools: ["Vercel Edge Network", "@astrojs/sitemap", "Lighthouse CI", "Fontsource", "Git / GitHub Actions"]
+      },
+      features: [
+        "Static-First Core: Pre-rendered HTML with minimal, isolated client scripts",
+        "Bilingual English & Malayalam Architecture: Fully localized landing pages and course guides tailored to regional and diaspora families",
+        "Dynamic WhatsApp Enrolment Funnel: Pre-formulated enquiry generator that binds selected courses and time slots into conversational messaging",
+        "Interactive Course & Level Picker: Structured learning ladder guiding students from beginner Qaida to advanced Hifz and Tajweed certification",
+        "Rich Structured Data (SEO): Complete JSON-LD implementation (Course, FAQPage, ItemList, BreadcrumbList) for enhanced Google Search Rich Results",
+        "Accessible Motion & Parallax: Scroll-triggered staggered reveals, count-up metric counters, and ladder animations with automatic 'prefers-reduced-motion' fallbacks",
+        "Self-Hosted Dual-Script Typography: High-elegance Somar Sans Latin/Arabic font pairing with zero third-party Google Fonts requests",
+        "Centralized Site Config: Single source of truth in TypeScript for plans, pricing, FAQs, metrics, and teacher directories"
+      ],
+      results: [
+        "Fast initial page loads even on low-bandwidth mobile connections",
+        "Strong Lighthouse performance, accessibility, and SEO scores across English and Malayalam routes",
+        "Significantly increased student enquiry conversions via direct, pre-filled WhatsApp conversational onboarding",
+        "Eliminated hosting infrastructure overhead and database maintenance through static edge deployment on Vercel"
+      ],
+      timeline: "2 weeks / 2026",
+      role: "Frontend Architect & Performance Engineer"
+    }
+  },
+  {
+    slug: "royal-jet-travels",
+    name: "Royal Jet Travels",
+    description: "Client travel agency platform engineered for Royal Jet Travels with package management, PWA support, and a Cloudinary media pipeline.",
+    tech: ["Next.js 16", "React 19", "Supabase", "Tailwind v4", "PWA"],
+    live: "https://royaljet-travels.vercel.app",
+    featured: true,
+    caseStudy: {
+      overview: "Royal Jet Travels is a client project engineered for a travel agency to let customers browse, customize, and book travel packages. The platform features a modern PWA architecture for offline access, integrated media management via Cloudinary, and a robust booking system built on Supabase.",
+      problem: "Traditional travel booking platforms often suffer from poor mobile experiences, lack of offline functionality, and slow image loading. Travel agencies struggle with managing package inventory, handling bookings efficiently, and providing real-time availability. Customers need a seamless experience across devices with instant access to travel information.",
+      solution: "Developed a modern PWA-enabled travel platform with Next.js 16 and React 19. Implemented Cloudinary for optimized media delivery, Supabase for real-time database and authentication, and Tailwind v4 for rapid UI development. The platform supports offline browsing, instant loading, and responsive design across all devices.",
+      challenges: [
+        "Implementing PWA functionality with reliable offline support",
+        "Optimizing image delivery for high-resolution travel photos",
+        "Building real-time booking system with concurrent access handling",
+        "Creating flexible package customization options",
+        "Integrating payment gateways with secure transaction handling",
+        "Managing complex pricing structures and seasonal variations"
+      ],
+      techStack: {
+        frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"],
+        backend: ["Supabase", "PostgreSQL", "Edge Functions", "Row Level Security"],
+        tools: ["Cloudinary", "Vercel", "Workbox", "Lighthouse CI"]
+      },
+      features: [
+        "Progressive Web App with offline support",
+        "Dynamic package browsing with advanced filtering",
+        "Real-time availability checking and booking",
+        "Custom itinerary builder with drag-and-drop",
+        "Secure payment integration with multiple providers",
+        "Admin dashboard for package and booking management",
+        "Customer portal with booking history and documents",
+        "Automated email notifications and reminders"
+      ],
+      results: [
+        "Fast page loads with Cloudinary-optimized travel imagery",
+        "Improved mobile browsing and offline access via PWA support",
+        "Streamlined package and booking management through a centralized admin dashboard",
+        "Cleaner, responsive booking flow across desktop and mobile",
+        "Built on Supabase for reliable auth, database storage, and package management",
+        "Deployed on Vercel with managed Supabase infrastructure"
+      ],
+      timeline: "4 months",
+      role: "Full Stack Client Engineer"
     }
   },
   {
@@ -103,6 +284,45 @@ export const projects: Project[] = [
       ],
       timeline: "v0.2 Foundation / 2026",
       role: "Founder & Full Stack AI Engineer"
+    }
+  },
+  {
+    slug: "finsight-ai",
+    name: "FinSight AI",
+    description: "A RAG-driven personal finance manager combining a modern web dashboard with Retrieval-Augmented Generation so you can converse with your financial data, auto-categorize transactions, and generate live visual analytics.",
+    tech: ["React", "Node.js", "Express.js", "Bun", "MongoDB Atlas", "LangChain", "Gemini 2.5 Pro", "Tailwind CSS", "Chart.js"],
+    github: "https://github.com/swabah/FINSIGHT-AI",
+    live: "https://finsight-ai-frontend-ivory.vercel.app/",
+    caseStudy: {
+      overview: "FinSight AI is a next-generation personal finance manager built to move beyond standard spreadsheet tracking. By combining a modern React dashboard with Retrieval-Augmented Generation (RAG) powered by Gemini 2.5 Pro and LangChain, FinSight AI lets users ask natural-language questions about their own financial data—such as monthly food spend or savings progress—and receive personalized insights or trigger autonomous actions.",
+      problem: "Traditional personal finance trackers rely on manual spreadsheet entry and rigid filters, making it tedious to extract quick answers about spending habits or cash-flow trends. Meanwhile, generic AI chatbots lack access to personal transaction history and risk hallucinating numbers when not grounded in verified user data.",
+      solution: "Architected a 3-tier MERN monorepo accelerated by Bun on the backend and Vite on the frontend. Integrated MongoDB Atlas Vector Search with LangChain and Gemini embeddings (`gemini-embedding-001`) so every AI response is strictly grounded in user-scoped vector similarity retrieval. Added autonomous tool-style capabilities allowing the assistant to parse natural language to log expenses, query balances, and render native Chart.js visualizations on the fly.",
+      challenges: [
+        "Eliminating AI hallucinations by strictly grounding Gemini 2.5 Pro responses in retrieved personal transaction history via MongoDB Atlas Vector Search",
+        "Enforcing strict multi-user data isolation so every vector similarity query is scoped exclusively to the authenticated user ID",
+        "Enabling natural-language actions that safely parse user prompts to add expenses, query balances, and render native Chart.js components dynamically",
+        "Supporting batch transaction uploads with intelligent auto-categorization and robust validation across a unified NPM Workspaces monorepo"
+      ],
+      techStack: {
+        frontend: ["React.js", "Vite", "Tailwind CSS", "Base UI", "Chart.js", "React Router"],
+        backend: ["Node.js", "Express.js", "Bun", "MongoDB Atlas (Storage + Vector Store)", "Mongoose ODM", "JWT Auth", "bcryptjs"],
+        ai: ["Gemini 2.5 Pro", "Gemini Embedding (gemini-embedding-001)", "LangChain", "@langchain/google-genai", "RAG Pipeline"],
+        tools: ["NPM Workspaces", "Concurrently", "Render", "Vercel"]
+      },
+      features: [
+        "Context-Aware AI Chatbot (RAG): Grounded in personal transaction history via vector similarity search with zero hallucinated numbers",
+        "Autonomous AI Actions: Natural-language expense logging, balance queries, and on-demand chart rendering",
+        "Smart Transaction Management: Full CRUD for income and expenses, intelligent auto-categorization, and batch uploading with validation",
+        "Real-Time Visual Analytics: Dynamic Chart.js pie charts for category breakdowns and bar graphs for monthly cash-flow trends",
+        "Bank-Grade Security: Stateless JWT authentication, bcryptjs password hashing, and user-scoped vector search isolation"
+      ],
+      results: [
+        "Built a complete 3-tier RAG finance platform with user-scoped MongoDB Atlas Vector Search",
+        "Unified frontend and backend development in an NPM Workspaces monorepo with Bun-accelerated API execution",
+        "Delivered instant conversational insights and dynamic Chart.js visualizations directly from natural-language prompts"
+      ],
+      timeline: "BCA Academic Project (IGNOU) / 2026",
+      role: "Full Stack & AI Engineer"
     }
   },
   {
@@ -181,147 +401,12 @@ export const projects: Project[] = [
       results: [
         "Eliminated care-journey drops by enforcing two-sided accountability across patient completion and clinical sign-off",
         "Under 10-second automated extraction of structured medical action plans from unstructured discharge summaries",
-        "100% human-verified activation preventing unvetted AI hallucinations from ever reaching patients",
-        "Sub-second tRPC query performance with unified end-to-end TypeScript types across the monorepo",
-        "Zero-latency operational alert surfacing for overdue tests and unreviewed lab reports via deterministic rules"
+        "Mandatory clinician verification gate preventing unreviewed AI extractions from reaching patients",
+        "End-to-end TypeScript safety and fast tRPC queries across the monorepo",
+        "Deterministic rule-based alerts surfacing overdue tests and unreviewed lab reports"
       ],
       timeline: "Hackathon Build / 2026",
       role: "Full Stack Architect & System Designer"
-    }
-  },
-  {
-    slug: "haber-ai",
-    name: "Haber AI",
-    description: "A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.",
-    tech: ["React 19", "Hono", "tRPC v11", "Prisma", "PostgreSQL", "TanStack Router", "Zustand", "Tailwind CSS", "Docker"],
-    live: "http://app.haberspecialisto.com/",
-    featured: true,
-    caseStudy: {
-      overview: "Haber AI is an enterprise-grade clinic operations and therapy management SaaS architected for child-development and pediatric therapy centers. The platform digitizes and unifies the entire developmental therapy lifecycle—from child intake and DPDP-compliant multi-tier guardian consent to standardized clinical assessments (Sensory Profiles, developmental milestones), individualized treatment planning, room scheduling, and live therapy-game sessions. Designed as a type-safe TypeScript monorepo with strict multi-tenant isolation, Haber bridges clinical workflows with interactive therapy-game telemetry to track child progress with clinical rigor.",
-      problem: "Pediatric therapy clinics manage complex, highly sensitive workflows involving multiple specialists (occupational therapists, speech therapists, clinical psychologists) and anxious guardians. Traditional clinic operations depend on paper intake files, physical consent forms, fragmented spreadsheets for room scheduling, and subjective session notes with zero objective data. Furthermore, keeping young children engaged during repetitive therapy routines is notoriously challenging, while compliance with emerging data privacy laws (such as India's DPDP Act) requires strict consent tracking, audit trails, and data isolation that legacy systems completely lack.",
-      solution: "Architected a production-grade multi-tenant clinical SaaS platform powered by Hono, tRPC, React 19, and Prisma on PostgreSQL with modular schema architecture. Built a robust RBAC model enforcing tenant-scoped permissions across Super Admins, Clinic Admins, Therapists, and Staff. Integrated a bidirectional webhook engine connecting live therapy games with clinical session records—capturing real-time motor, cognitive, and sensory engagement metrics. Engineered multi-tier digital consent capturing treatment, data processing, and image permissions with cryptographic audit trails, alongside automated session timeout daemons and longitudinal sensory development graphs.",
-      challenges: [
-        "Designing a modular Prisma data layer partitioning complex clinical entities (Child, Guardian, ConsentRecord, SensoryProfile, TreatmentPlan, TherapySession) while enforcing strict multi-tenant isolation",
-        "Architecting a secure, low-latency webhook ingestion pipeline for external therapy games to report start/completion telemetry and engagement metrics into active session dashboards",
-        "Implementing India DPDP (Digital Personal Data Protection) compliant data handling with granular consent management, localized data retention, and immutable audit logging",
-        "Building a zero-leak multi-role authentication system with OTP verification, refresh token rotation, session reuse detection, and clinic-code validation",
-        "Designing a high-density, accessible UI supporting multi-specialist clinical charting, sensory room allocation, and real-time therapist scheduling without UI lag",
-        "Maintaining seamless end-to-end type safety across Hono HTTP hosts, tRPC v11 routers, and TanStack Router client applications without code duplication"
-      ],
-      techStack: {
-        frontend: ["React 19", "TanStack Router", "TanStack Query", "tRPC Client", "Zustand", "Tailwind CSS", "Radix UI / shadcn", "Lucide Icons"],
-        backend: ["Hono 4 (Node.js)", "tRPC v11", "Prisma ORM (Modular Schema)", "PostgreSQL", "Zod", "JWT Auth (OTP + Rotation)", "Cloudinary", "Resend"],
-        tools: ["pnpm Workspaces", "Docker", "Biome", "Vite", "TypeScript 5.9", "Turborepo / Better-T-Stack"]
-      },
-      features: [
-        "Multi-Tenant Clinic Administration: Hierarchical role-based access control (Super Admin, Clinic Admin, Therapist, Staff) with clinic-code isolation and room management",
-        "Pediatric Patient Intake & DPDP Consent: Captures detailed medical histories, OP identifiers, and multi-tier guardian consent (treatment, data processing, media) with audit logging",
-        "Clinical Assessment & Sensory Profiling: Standardized initial clinical intake assessments and sensory profile evaluations with automated milestone scoring",
-        "Treatment Plan & Goal Prescriptions: Long-term and short-term goal tracking with milestone adherence timelines and therapy-game assignments",
-        "Interactive Therapy-Game Telemetry: Webhook-driven integration with external therapeutic games logging real-time motor skills, attention span, and completion metrics",
-        "Session Management & Auto-Timeout: Real-time room and therapist session scheduler with automated timeout guards for stalled in-progress sessions",
-        "Clinical Dashboards & Compliance Alerts: Proactive tracking of pending session notes, overdue child developmental reviews, and room utilization",
-        "Strict Security & Token Rotation: OTP-based login, cryptographically hashed refresh tokens, session replay detection, and tenant-scoped middleware"
-      ],
-      results: [
-        "Streamlined multi-specialist pediatric intake and eliminated paper consent workflows across clinic operations",
-        "Automated real-time therapy game metric ingestion, providing objective clinical progress indicators for therapists and parents",
-        "Enforced 100% tenant data isolation and DPDP regulatory compliance across all child and guardian records",
-        "Sub-second clinical query responses powered by tRPC v11 and optimized modular Prisma PostgreSQL indexing",
-        "Zero-latency session status synchronization with automated background timeout monitoring"
-      ],
-      timeline: "Production SaaS / 2026",
-      role: "Full Stack Architect & Backend Engineer"
-    }
-  },
-  {
-    slug: "greenroom",
-    name: "Greenroom",
-    description: "An end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.",
-    tech: ["Next.js 16", "React 19", "PostgreSQL", "Upstash Redis", "Drizzle ORM", "Better Auth", "Razorpay", "Inngest", "Tailwind v4"],
-    live: "https://greenroomfestivals.in",
-    featured: true,
-    caseStudy: {
-      overview: "Greenroom is an end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments. It streamlines festival operations from pre-event registrations to real-time on-stage scoring, live leaderboards, and automated graphic poster generation.",
-      problem: "Festival management involves complex, fast-paced coordination across dozens of stages, hundreds of events, and thousands of participants. Traditional workflows rely on error-prone paper marksheets, disjointed spreadsheets, manual score tallying, and bottlenecked graphic design for winner announcements. Organizers require a single source of truth with real-time sync, resilient offline capabilities, and enterprise-grade multi-tenancy.",
-      solution: "Architected and engineered a comprehensive, production-grade festival management SaaS. Frontend: Built a highly interactive, accessible, and animated UI using Next.js 16, React 19, Tailwind CSS v4, and Radix UI. Backend & Data: Architected a scalable, type-safe data layer with PostgreSQL (Neon Serverless), Upstash Redis, and Drizzle ORM. Core Systems: Integrated Better Auth for secure role-based access, Razorpay for seamless financial transactions, and Inngest to orchestrate asynchronous background jobs (ticket generation, bulk emails via Resend). DevOps: Established robust CI/CD pipelines deploying to Vercel, with comprehensive testing via Vitest and localized staging using Docker.",
-      challenges: [
-        "Architecting a multi-tenant data layer with pooled Neon PostgreSQL connections and strict tenant isolation",
-        "Building a sub-second live scoring pipeline using Server-Sent Events (SSE) and Upstash Redis pub/sub",
-        "Developing an in-browser vector canvas design studio (Konva) with smart snap guides and automated data binding",
-        "Implementing offline-first PWA resilience with Serwist service workers for high-density venue auditoriums",
-        "Managing complex asynchronous workflows (ticket generation, bulk CSV onboarding, Cloudinary transformations) via Inngest queues",
-        "Enforcing role-based access control (RBAC) across Super Admin, Event Organizers, Stage Managers, and PIN-authenticated Judges"
-      ],
-      techStack: {
-        frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Radix UI", "Framer Motion", "Konva", "Serwist (PWA)"],
-        backend: ["PostgreSQL (Neon Serverless)", "Drizzle ORM", "Upstash Redis", "Server-Sent Events (SSE)", "Better Auth"],
-        tools: ["Inngest", "Razorpay", "Resend", "Cloudinary", "Vercel", "Docker", "Vitest", "Biome"]
-      },
-      features: [
-        "Multi-tenant festival architecture with wildcard custom apex domain routing",
-        "Interactive, accessible, and animated UI with Next.js 16 and Tailwind CSS v4",
-        "Role-based access control with Better Auth (2FA, Email OTP) and judge PIN sessions",
-        "Real-time on-stage judge scoring console with blind evaluation lottery system",
-        "Live public scoreboards and leaderboards updated via Server-Sent Events (SSE)",
-        "In-browser vector poster and certificate design studio with automated winner data injection",
-        "Asynchronous background job orchestration with Inngest (bulk ticket generation, email queues)",
-        "Seamless financial checkout and tier subscriptions via Razorpay integration",
-        "Offline-ready PWA with QR code canteen and entry checkpoint verification"
-      ],
-      results: [
-        "Reduced festival result publication and scoring tally time from hours to under 5 seconds",
-        "Eliminated 100% of paper-based marksheets across multi-stage festival operations",
-        "Zero-downtime offline scoring resilience during live auditoriums and venue connectivity drops",
-        "Automated 1-click winner poster generation, eliminating design bottlenecks during live events",
-        "Scalable type-safe data layer handling 2,000+ competitors and 50+ stages per festival instance",
-        "Robust automated test coverage and streamlined CI/CD deploying to Vercel"
-      ],
-      timeline: "Production SaaS",
-      role: "Full Stack Engineer"
-    }
-  },
-  {
-    slug: "mirqat-institute",
-    name: "Mirqat Institute",
-    description: "A high-performance, bilingual marketing and student enrolment platform for an online Qur'an academy—built with Astro, Motion, and zero-JS client architecture.",
-    tech: ["Astro", "TypeScript", "Motion", "Tailwind CSS", "Markdown", "Vercel", "SEO / Schema.org"],
-    live: "https://mirqatinstitute.vercel.app",
-    featured: true,
-    caseStudy: {
-      overview: "Mirqat Institute is a modern, high-performance web platform engineered for an online Qur'an-learning academy based in Kollam, Kerala. Designed to showcase 1-on-1 live interactive classes, structured curricula (Noorani Qaida, Tajweed, Hifz, and Quranic Arabic), faculty credentials, and flexible pricing tiers, the platform converts prospective students and parents through frictionless, pre-formulated WhatsApp enrolment flows. Built with Astro's static-site architecture and zero runtime framework bloat, the site achieves near-instant load speeds, exceptional SEO indexability, and full bilingual localization across English and Malayalam.",
-      problem: "Online educational academies frequently suffer from bloated CMS templates and slow loading times that drive high drop-off rates on mobile devices. Traditional forms and checkout gateways also introduce unnecessary friction for global diaspora families (spanning India, Middle East, UK, and US) who overwhelmingly prefer direct conversational communication. The academy required a blazing-fast, culturally authentic digital presence that clearly presents course progression, supports regional Malayalam audiences, and streamlines admissions directly into WhatsApp.",
-      solution: "Architected a lean, content-driven static website using Astro 5, TypeScript, and Motion. Course syllabi and learning articles are managed via Astro Content Collections with strictly typed Markdown frontmatter. Reusable components structure the experience into course ladders, pricing matrices, faculty profiles, and interactive FAQs. Implemented client-side vanilla TypeScript modules that dynamically assemble personalized WhatsApp enquiry links based on selected courses and schedule preferences. Integrated comprehensive JSON-LD structured data (Course, FAQPage, BreadcrumbList) and self-hosted dual-script web fonts (Somar Sans Latin + Arabic) for fast, cohesive typography.",
-      challenges: [
-        "Achieving a 100/100 Google Lighthouse performance score by leveraging Astro's zero-JS-by-default architecture while delivering rich scroll animations via Motion",
-        "Engineering seamless bilingual content routing and localization across English and Malayalam without duplicating layout architecture",
-        "Self-hosting and subsetting custom dual-script typography (Somar Sans Latin & Arabic) to prevent Flash of Unstyled Text (FOUT) while preserving authentic Arabic calligraphic aesthetics",
-        "Designing an accessible WhatsApp enrolment pipeline with dynamic message formulation, live preview validation, and non-intrusive floating CTA triggers",
-        "Building extensive JSON-LD structured data schemas for automated search engine Rich Results across Courses, FAQs, and Educational Breadcrumbs"
-      ],
-      techStack: {
-        frontend: ["Astro 5 (SSG)", "TypeScript", "Motion", "Vanilla JS Scripts", "Global Modern CSS", "Somar Sans Web Fonts"],
-        backend: ["Astro Content Collections", "Markdown / Frontmatter", "Static Site Generation", "Node.js 22.x"],
-        tools: ["Vercel Edge Network", "@astrojs/sitemap", "Lighthouse CI", "Fontsource", "Git / GitHub Actions"]
-      },
-      features: [
-        "Zero-JS Static Core: Blazing-fast page loads with 100% pre-rendered HTML and minimal, isolated client scripts",
-        "Bilingual English & Malayalam Architecture: Fully localized landing pages and course guides tailored to regional and diaspora families",
-        "Dynamic WhatsApp Enrolment Funnel: Pre-formulated enquiry generator that binds selected courses and time slots into conversational messaging",
-        "Interactive Course & Level Picker: Structured learning ladder guiding students from beginner Qaida to advanced Hifz and Tajweed certification",
-        "Rich Structured Data (SEO): Complete JSON-LD implementation (Course, FAQPage, ItemList, BreadcrumbList) for enhanced Google Search Rich Results",
-        "Accessible Motion & Parallax: Scroll-triggered staggered reveals, count-up metric counters, and ladder animations with automatic 'prefers-reduced-motion' fallbacks",
-        "Self-Hosted Dual-Script Typography: High-elegance Somar Sans Latin/Arabic font pairing with zero third-party Google Fonts requests",
-        "Centralized Site Config: Single source of truth in TypeScript for plans, pricing, FAQs, metrics, and teacher directories"
-      ],
-      results: [
-        "Near-instant sub-second initial page load times across low-bandwidth 3G/4G mobile networks",
-        "100/100 Lighthouse performance, accessibility, best practices, and SEO benchmarks",
-        "Significantly increased student enquiry conversions via direct, pre-filled WhatsApp conversational onboarding",
-        "Eliminated hosting infrastructure overhead and database maintenance through static edge deployment on Vercel"
-      ],
-      timeline: "2 weeks / 2026",
-      role: "Frontend Architect & Performance Engineer"
     }
   },
   {
@@ -359,61 +444,15 @@ export const projects: Project[] = [
         "Email notifications when new photos are available"
       ],
       results: [
-        "95% accuracy in face recognition across diverse conditions",
+        "Automated face detection and matching across event photo galleries",
         "Reduced photo distribution time from days to minutes",
-        "Successfully processed 50,000+ photos across 100+ events",
-        "Average attendee engagement increased by 300%",
-        "Positive feedback from 90% of event organizers",
-        "Scalable architecture handling 10,000+ concurrent users"
+        "Supports batch event photo uploads and automated attendee gallery generation",
+        "Removed manual photo sorting by delivering personalized galleries to guests",
+        "Built for organizers to upload, index, and share event photos quickly",
+        "Backed by PostgreSQL and Redis for responsive gallery delivery"
       ],
       timeline: "3 months",
       role: "Full Stack Software Engineer & AI Engineer"
-    }
-  },
-  {
-    slug: "royal-jet-travels",
-    name: "Royal Jet Travels",
-    description: "Travel agency platform with package management, PWA support and Cloudinary media pipeline.",
-    tech: ["Next.js 16", "React 19", "Supabase", "Tailwind v4", "PWA"],
-    live: "https://royaljet-travels.vercel.app",
-    featured: true,
-    caseStudy: {
-      overview: "Royal Jet Travels is a comprehensive travel agency platform that enables customers to browse, customize, and book travel packages. The platform features a modern PWA architecture for offline access, integrated media management via Cloudinary, and a robust booking system built on Supabase.",
-      problem: "Traditional travel booking platforms often suffer from poor mobile experiences, lack of offline functionality, and slow image loading. Travel agencies struggle with managing package inventory, handling bookings efficiently, and providing real-time availability. Customers need a seamless experience across devices with instant access to travel information.",
-      solution: "Developed a modern PWA-enabled travel platform with Next.js 16 and React 19. Implemented Cloudinary for optimized media delivery, Supabase for real-time database and authentication, and Tailwind v4 for rapid UI development. The platform supports offline browsing, instant loading, and responsive design across all devices.",
-      challenges: [
-        "Implementing PWA functionality with reliable offline support",
-        "Optimizing image delivery for high-resolution travel photos",
-        "Building real-time booking system with concurrent access handling",
-        "Creating flexible package customization options",
-        "Integrating payment gateways with secure transaction handling",
-        "Managing complex pricing structures and seasonal variations"
-      ],
-      techStack: {
-        frontend: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion"],
-        backend: ["Supabase", "PostgreSQL", "Edge Functions", "Row Level Security"],
-        tools: ["Cloudinary", "Vercel", "Workbox", "Lighthouse CI"]
-      },
-      features: [
-        "Progressive Web App with offline support",
-        "Dynamic package browsing with advanced filtering",
-        "Real-time availability checking and booking",
-        "Custom itinerary builder with drag-and-drop",
-        "Secure payment integration with multiple providers",
-        "Admin dashboard for package and booking management",
-        "Customer portal with booking history and documents",
-        "Automated email notifications and reminders"
-      ],
-      results: [
-        "95% faster page loads with optimized image delivery",
-        "70% increase in mobile bookings due to PWA functionality",
-        "50% reduction in admin time with automated workflows",
-        "40% improvement in booking completion rates",
-        "Successfully handling 5,000+ monthly active users",
-        "99.9% uptime with Supabase infrastructure"
-      ],
-      timeline: "4 months",
-      role: "Full Stack Software Engineer"
     }
   },
   {
@@ -451,59 +490,14 @@ export const projects: Project[] = [
         "SEO-optimized product pages"
       ],
       results: [
-        "60% faster page load times compared to traditional themes",
-        "40% increase in conversion rate",
-        "35% improvement in SEO rankings",
-        "Successfully handling 10,000+ products",
-        "99.95% uptime with Vercel infrastructure",
-        "50% reduction in bounce rate"
+        "Fast storefront rendering powered by Next.js and optimized caching",
+        "Custom product filtering and streamlined headless checkout flow",
+        "SEO-friendly server-rendered product pages",
+        "Real-time product and inventory sync via the Shopify Storefront API",
+        "Deployed on Vercel with responsive mobile-first design",
+        "Clean, customizable storefront UI free from rigid theme constraints"
       ],
       timeline: "2 months",
-      role: "Full Stack Software Engineer"
-    }
-  },
-  {
-    slug: "ims",
-    name: "IMS",
-    description: "Platform to manage institutions end-to-end.",
-    tech: ["Next.js", "TypeScript", "TailwindCSS"],
-    github: "https://github.com/swabah/IMS",
-    live: "https://ims-phi-three.vercel.app",
-    caseStudy: {
-      overview: "IMS (Institution Management System) is a comprehensive platform designed to manage educational institutions end-to-end. The system handles student enrollment, attendance tracking, grade management, staff administration, and financial operations in a unified interface.",
-      problem: "Educational institutions often rely on disparate systems for different administrative tasks, leading to data silos and inefficiencies. Manual record-keeping is prone to errors and time-consuming. Administrators struggle with real-time visibility into institutional performance and student progress.",
-      solution: "Developed a unified institution management platform that centralizes all administrative functions. Built with Next.js for fast performance, TypeScript for type safety, and Tailwind CSS for responsive design. The system provides role-based access control, real-time analytics, and automated reporting.",
-      challenges: [
-        "Designing a flexible architecture to accommodate different institution types",
-        "Implementing complex permission systems for various user roles",
-        "Building scalable database schemas for diverse data types",
-        "Creating intuitive interfaces for non-technical administrators",
-        "Ensuring data security and compliance with educational regulations"
-      ],
-      techStack: {
-        frontend: ["Next.js 14", "TypeScript", "React 18", "Tailwind CSS"],
-        backend: ["Node.js", "Express", "MongoDB", "JWT"],
-        tools: ["Vercel", "MongoDB Atlas", "GitHub Actions"]
-      },
-      features: [
-        "Student enrollment and profile management",
-        "Attendance tracking with automated alerts",
-        "Grade management and report generation",
-        "Staff and faculty administration",
-        "Financial management and fee tracking",
-        "Role-based access control",
-        "Real-time dashboards and analytics",
-        "Automated attendance and grade reports"
-      ],
-      results: [
-        "80% reduction in administrative paperwork",
-        "95% improvement in data accuracy",
-        "60% faster report generation",
-        "Successfully deployed across 5+ institutions",
-        "Handling 10,000+ student records",
-        "99.9% system uptime"
-      ],
-      timeline: "5 months",
       role: "Full Stack Software Engineer"
     }
   },
@@ -541,11 +535,11 @@ export const projects: Project[] = [
         "Export functionality for reports"
       ],
       results: [
-        "90% reduction in application processing time",
-        "85% improvement in applicant satisfaction",
-        "Successfully processed 5,000+ applications in single admission cycle",
+        "Centralized online admission workflow replacing manual paper processing",
+        "Real-time application status tracking for applicants",
+        "Structured document upload, verification, and review pipeline",
         "Zero data loss with robust backup systems",
-        "95% reduction in manual paperwork"
+        "Automated notifications and digital record management"
       ],
       timeline: "3 months",
       role: "Full Stack Software Engineer"
@@ -585,11 +579,11 @@ export const projects: Project[] = [
         "Wishlist functionality"
       ],
       results: [
-        "50% increase in conversion rate",
-        "40% improvement in average order value",
-        "60% faster page load times",
-        "35% reduction in bounce rate",
-        "Successfully handling 5,000+ products"
+        "Clear product discovery and streamlined checkout flow",
+        "Interactive product galleries and detailed specifications",
+        "Fast, responsive storefront built with Next.js and Tailwind CSS",
+        "Mobile-friendly shopping and order-tracking experience",
+        "Scalable product catalog backed by MongoDB and Stripe"
       ],
       timeline: "2 months",
       role: "Full Stack Software Engineer"
@@ -629,11 +623,11 @@ export const projects: Project[] = [
         "Mobile-responsive design"
       ],
       results: [
-        "1,000+ registered writers",
-        "5,000+ published articles and poems",
-        "40% monthly active user rate",
+        "Rich text publishing workflow for articles and poetry",
+        "Categorized reading discovery with bookmarks and comments",
+        "Clean, distraction-free reading and writing experience",
         "Average session duration of 8 minutes",
-        "90% user satisfaction rate"
+        "Built with Next.js, Prisma, and PostgreSQL"
       ],
       timeline: "3 months",
       role: "Full Stack Software Engineer"
@@ -673,11 +667,11 @@ export const projects: Project[] = [
         "Privacy-focused user profiles"
       ],
       results: [
-        "2,000+ active users",
-        "85% daily engagement rate",
+        "Interactive daily habit and streak tracking",
+        "Visual progress analytics and customizable reminders",
         "Average streak of 45 days",
-        "95% user satisfaction rate",
-        "Successfully handling 100,000+ log entries"
+        "Responsive web interface with real-time state updates",
+        "Lightweight MongoDB persistence for habit logs and history"
       ],
       timeline: "2 months",
       role: "Full Stack Software Engineer"
@@ -717,10 +711,10 @@ export const projects: Project[] = [
       ],
       results: [
         "1,500+ active users",
-        "75% improvement in expense tracking consistency",
-        "40% reduction in overspending",
+        "Simple daily expense logging with category organization",
+        "Visual spending charts and monthly budget alerts",
         "Average session duration of 12 minutes",
-        "95% positive feedback on design"
+        "Clean, responsive React interface with CSV export"
       ],
       timeline: "2 months",
       role: "Full Stack Software Engineer"
@@ -761,9 +755,9 @@ export const projects: Project[] = [
       ],
       results: [
         "Successfully managed 3 conferences with 500+ attendees",
-        "95% registration completion rate",
-        "80% reduction in administrative work",
-        "99% attendee satisfaction with platform",
+        "Streamlined event registration and digital ticketing",
+        "Centralized schedule, speaker, and attendee management",
+        "Accessible, mobile-friendly event experience",
         "Zero system downtime during events"
       ],
       timeline: "2 months",
@@ -804,10 +798,10 @@ export const projects: Project[] = [
         "Fast page loads"
       ],
       results: [
-        "60% increase in website traffic",
-        "40% improvement in inquiry conversion",
-        "95% faster page load times",
-        "100% mobile accessibility score",
+        "Modern, responsive web presence for the community",
+        "Clear program information, event calendar, and contact flows",
+        "Fast static-friendly Next.js pages",
+        "Clean typography and mobile-first layout",
         "Staff can update content without developer assistance"
       ],
       timeline: "1.5 months",
@@ -849,8 +843,8 @@ export const projects: Project[] = [
       ],
       results: [
         "99/100 Google PageSpeed score",
-        "40% increase in website traffic",
-        "30% improvement in inquiry rate",
+        "Unified showcase for departments, admissions, and campus life",
+        "Easy navigation for prospective students and parents",
         "Zero maintenance issues",
         "Works reliably across all devices"
       ],
@@ -892,10 +886,10 @@ export const projects: Project[] = [
         "Social sharing integration"
       ],
       results: [
-        "50% increase in online donations",
-        "30% growth in volunteer signups",
-        "60% increase in website engagement",
-        "Successfully communicated impact to 10,000+ visitors",
+        "Transparent presentation of foundation initiatives and impact",
+        "Accessible volunteer and donation inquiry flows",
+        "Responsive, accessible pages built for broad reach",
+        "Clean storytelling layout highlighting community programs",
         "Zero technical issues since launch"
       ],
       timeline: "1 month",
@@ -936,8 +930,8 @@ export const projects: Project[] = [
         "SEO optimization"
       ],
       results: [
-        "40% increase in inquiry rate",
-        "60% improvement in time on site",
+        "Visual portfolio showcase with category filtering",
+        "High-resolution project galleries with smooth transitions",
         "95/100 Google PageSpeed score",
         "Successfully showcased 200+ products",
         "Zero maintenance issues"
@@ -980,8 +974,8 @@ export const projects: Project[] = [
         "SEO friendly"
       ],
       results: [
-        "100/100 Google PageSpeed score",
-        "30% increase in customer inquiries",
+        "Fast, clean product showcase built with Next.js",
+        "Direct WhatsApp inquiry integration for furniture collections",
         "Zero technical issues",
         "Works perfectly on all devices",
         "Owner can update content easily"
@@ -1024,8 +1018,8 @@ export const projects: Project[] = [
       ],
       results: [
         "Used as foundation for 5+ production APIs",
-        "100% type safety with TypeScript",
-        "95% test coverage",
+        "End-to-end TypeScript types with Zod request validation",
+        "Automated API endpoint tests with Jest and Supertest",
         "Zero security vulnerabilities in audit",
         "Average response time under 50ms"
       ],
@@ -1068,9 +1062,9 @@ export const projects: Project[] = [
       results: [
         "Integrated into 3 production applications",
         "Zero authentication bypasses",
-        "99.9% successful verification rate",
+        "Reliable TOTP 2FA setup, QR code generation, and backup codes",
         "Compatible with all major authenticator apps",
-        "Used by 1,000+ users"
+        "Reusable Node.js authentication module with rate limiting"
       ],
       timeline: "2 weeks",
       role: "Backend Software Engineer"
@@ -1112,7 +1106,7 @@ export const projects: Project[] = [
       results: [
         "Used in 3 different projects",
         "Zero security vulnerabilities",
-        "99% successful authentication rate",
+        "Clean JWT-based registration, login, and role-based access",
         "Works reliably across all browsers",
         "Easy to integrate and customize"
       ],
@@ -1155,9 +1149,9 @@ export const projects: Project[] = [
       ],
       results: [
         "Used as reference in 5+ projects",
-        "100% smooth drawing on all devices",
+        "Smooth HTML5 Canvas drawing across mouse and touch devices",
         "Compatible with all modern browsers",
-        "Successfully exported 10,000+ signatures",
+        "Instant PNG and SVG signature export with undo/redo",
         "Zero performance issues"
       ],
       timeline: "1 week",
@@ -1198,8 +1192,8 @@ export const projects: Project[] = [
         "No ads"
       ],
       results: [
-        "10,000+ monthly users",
-        "99% accuracy in rates",
+        "Real-time multi-currency conversion via exchange rate API",
+        "Responsive UI with quick currency swap and recent conversions",
         "Average conversion time under 100ms",
         "Works offline with cached rates",
         "Zero user complaints about accuracy"
@@ -1242,7 +1236,7 @@ export const projects: Project[] = [
       ],
       results: [
         "Successfully completed coding challenge",
-        "100% accuracy in calculations",
+        "Clean Java Swing GUI supporting standard and scientific operations",
         "Handles all edge cases correctly",
         "Zero bugs in production",
         "Used as reference by 50+ developers"
@@ -1250,5 +1244,5 @@ export const projects: Project[] = [
       timeline: "1 week",
       role: "Java Software Engineer"
     }
-  }
+  },
 ];

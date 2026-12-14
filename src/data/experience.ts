@@ -15,6 +15,31 @@ export interface ExperienceItem {
 
 export const experienceData: ExperienceItem[] = [
 	{
+		id: "upskillabs",
+		role: "Full Stack Developer",
+		company: "upskillabs",
+		companyUrl: "https://www.linkedin.com/company/upskillabs/",
+		type: "Part-time",
+		period: "Mar 2025 - Mar 2026",
+		duration: "1 yr 1 mo",
+		location: "Kerala, India · Hybrid",
+		isCurrent: false,
+		description:
+			"Engineered full-stack features using the MERN stack and TypeScript, building responsive interfaces and robust backend endpoints.",
+		highlights: [
+			"Developed responsive web interfaces using Tailwind CSS and React.",
+			"Designed and maintained RESTful APIs with Node.js and Express.",
+			"Enhanced test coverage and integrated database optimizations with MongoDB.",
+		],
+		skills: [
+			"Node.js",
+			"MERN Stack",
+			"Tailwind CSS",
+			"TypeScript",
+			"MongoDB",
+		],
+	},
+	{
 		id: "galamine-ai",
 		role: "Full Stack Developer",
 		company: "Galamine AI",
@@ -42,31 +67,6 @@ export const experienceData: ExperienceItem[] = [
 		],
 	},
 	{
-		id: "luminexis",
-		role: "Co-Founder",
-		company: "Luminexis",
-		companyUrl: "https://www.linkedin.com/company/echosight-ai/",
-		type: "Full-time",
-		period: "Jun 2025 - Present",
-		duration: "1 yr 5 mos",
-		location: "Kozhikode, Kerala, India · Hybrid",
-		isCurrent: true,
-		description:
-			"Co-founded Luminexis, spearheading company vision, engineering architecture, product strategy, and cross-functional team management.",
-		highlights: [
-			"Directing end-to-end product roadmap and core software architectural decisions.",
-			"Leading high-performance developer teams and establishing agile delivery workflows.",
-			"Defining technical roadmap, business alignment, and client collaboration.",
-		],
-		skills: [
-			"Project Management",
-			"Team Management",
-			"Architecture",
-			"Product Strategy",
-			"System Design",
-		],
-	},
-	{
 		id: "trizo-creatives",
 		role: "Web Developer",
 		company: "Trizo Creatives",
@@ -90,31 +90,6 @@ export const experienceData: ExperienceItem[] = [
 			"UI/UX Design",
 			"Framer Motion",
 			"Supabase",
-		],
-	},
-	{
-		id: "upskillabs",
-		role: "Full Stack Developer",
-		company: "upskillabs",
-		companyUrl: "https://www.linkedin.com/company/upskillabs/",
-		type: "Part-time",
-		period: "Mar 2025 - Mar 2026",
-		duration: "1 yr 1 mo",
-		location: "Kerala, India · Hybrid",
-		isCurrent: false,
-		description:
-			"Engineered full-stack features using the MERN stack and TypeScript, building responsive interfaces and robust backend endpoints.",
-		highlights: [
-			"Developed responsive web interfaces using Tailwind CSS and React.",
-			"Designed and maintained RESTful APIs with Node.js and Express.",
-			"Enhanced test coverage and integrated database optimizations with MongoDB.",
-		],
-		skills: [
-			"Node.js",
-			"MERN Stack",
-			"Tailwind CSS",
-			"TypeScript",
-			"MongoDB",
 		],
 	},
 	{

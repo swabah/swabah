@@ -52,7 +52,7 @@ doc.font('Helvetica-Bold')
 doc.font('Helvetica')
    .fontSize(10.5)
    .fillColor(MUTED)
-   .text('Full-Stack Software Engineer & SaaS Builder', 40, doc.y + 1.5);
+   .text('Software & AI Engineer', 40, doc.y + 1.5);
 
 // Contact row
 doc.moveDown(0.15);
@@ -90,7 +90,7 @@ doc.font('Helvetica')
    .fontSize(8.2)
    .fillColor(PRIMARY)
    .text(
-     'Full-Stack Software Engineer & SaaS Builder specializing in modern TypeScript/JavaScript ecosystems with hands-on experience architecting and shipping 20+ production-grade web applications. Key architect behind flagship platforms including Greenroom (B2B2C festival operating system), Haber AI (multi-tenant pediatric clinic operations SaaS), Naadi Loop (care follow-up engine), Mirqat Institute (bilingual academy platform), and Royal Jet Travels (offline-ready PWA). Deep expertise in scalable multi-tenant architectures, real-time event pipelines (SSE, Redis), type-safe data layers (PostgreSQL, Drizzle ORM, Prisma), and AI extraction systems with end-to-end cloud ownership.',
+     'Self-taught Software & AI Engineer who turns ideas into working web and AI products. Learned by building and shipping across full-stack web apps, AI chatbots, automation, and multi-tenant SaaS platforms—including Haber AI, Greenroom, Meemloo, Mirqat Institute, Royal Jet Travels, and Orbli. Focused on solving real business problems by combining full-stack engineering with product thinking, marketing, and SEO at the intersection of Technology × AI × Product × Business.',
      40,
      doc.y,
      { width: contentWidth, lineGap: 1.2, align: 'justify' }
@@ -123,15 +123,15 @@ function renderExperience(title, company, type, period, location, skills, bullet
 }
 
 renderExperience(
-  'Co-Founder',
-  'Luminexis',
-  'Full-time',
-  'Jun 2025 – Present',
-  'Kozhikode, Kerala, India · Hybrid',
-  'Project Management, System Design, AI Product Strategy, Architecture',
+  'Full Stack Developer',
+  'upskillabs',
+  'Part-time',
+  'Mar 2025 – Mar 2026',
+  'Kerala, India · Hybrid',
+  'Node.js, MERN Stack, Tailwind CSS, TypeScript, MongoDB',
   [
-    'Directing core software architecture and engineering strategy for intelligent AI products.',
-    'Leading developer workflows, defining technical roadmaps, and establishing agile delivery cycles.'
+    'Developed responsive web interfaces using Tailwind CSS and React.',
+    'Designed and maintained RESTful APIs with Node.js and Express and optimized MongoDB queries.'
   ]
 );
 
@@ -141,35 +141,23 @@ renderExperience(
   'Full-time',
   'Sep 2025 – Present',
   'India · Remote',
-  'Next.js 16, React 19, Node.js, Front-End Development, Supabase',
+  'Node.js, React, Next.js, TypeScript, AI Integration, REST APIs',
   [
-    'Architecting responsive, high-performance web applications and backend microservices.',
-    'Integrating seamless AI workflows and optimizing client-side performance.'
+    'Architecting modern web applications with Node.js, React, and Next.js.',
+    'Engineering seamless AI integrations, performant backend services, and frontend optimizations.'
   ]
 );
 
 renderExperience(
   'Web Developer',
   'Trizo Creatives',
-  'Part-time / Contract',
+  'Hybrid',
   'Sep 2023 – Oct 2026',
   'Kerala, India · Hybrid',
-  'Node.js, React.js, Next.js, AI Integration, MySQL, PostgreSQL, Framer Motion',
+  'Node.js, AI, Next.js, UI/UX Design, Framer Motion, Supabase',
   [
-    'Engineered client-focused digital web platforms incorporating interactive motion design and scalable backends.',
-    'Built multi-tenant modules and automated data pipelines across production web applications.'
-  ]
-);
-
-renderExperience(
-  'Full Stack Developer',
-  'upskillabs',
-  'Part-time',
-  'Mar 2025 – Present',
-  'Kerala, India · Hybrid',
-  'Next.js, TypeScript, Node.js, MERN Stack, REST APIs',
-  [
-    'Delivered modular full-stack features and API integrations across client-facing applications.'
+    'Built reactive, animation-rich web applications with Next.js and Framer Motion.',
+    'Implemented AI-driven features and Supabase database integrations from Figma prototypes.'
   ]
 );
 
@@ -177,10 +165,12 @@ renderExperience(
   'Developer',
   'Amri Foundation',
   'Part-time',
-  'Jun 2023 – Jun 2024',
+  'Jun 2023 – 2024',
   'India · Remote',
-  'JavaScript, HTML5, CSS3, Web Development',
-  []
+  'Web Development, Community Support, JavaScript, HTML/CSS',
+  [
+    'Built and deployed accessible web pages and delivered ongoing technical support.'
+  ]
 );
 
 // 3. EDUCATION
@@ -249,14 +239,10 @@ function renderProject(name, category, badgeText, tagline, bullets, tech, github
   doc.font('Helvetica-Bold').fontSize(7.3).fillColor(MUTED).text('Tech: ', leftX, doc.y, { continued: true });
   doc.font('Helvetica').text(tech);
   
-  // Links row
-  doc.moveDown(0.12);
-  doc.font('Helvetica-Bold').fontSize(7.3).fillColor(MUTED).text('GitHub: ', leftX, doc.y, { continued: true });
-  doc.font('Helvetica').fillColor(ACCENT).text(githubUrl.replace(/^https?:\/\//, ''), { link: githubUrl, continued: !!liveUrl });
-  
+  // Links row (Live only)
   if (liveUrl) {
-    doc.font('Helvetica').fillColor(MUTED).text('  |  ', { continued: true });
-    doc.font('Helvetica-Bold').text('Live: ', { continued: true });
+    doc.moveDown(0.12);
+    doc.font('Helvetica-Bold').fontSize(7.3).fillColor(MUTED).text('Live: ', leftX, doc.y, { continued: true });
     doc.font('Helvetica').fillColor(ACCENT).text(liveUrl.replace(/^https?:\/\//, ''), { link: liveUrl });
   }
   
@@ -274,53 +260,51 @@ function renderProject(name, category, badgeText, tagline, bullets, tech, github
   }
 }
 
-// 1. Greenroom (Highlighted Flagship)
-renderProject(
-  'Greenroom',
-  'Festival-Management SaaS & Centralized Operating System',
-  'FLAGSHIP SAAS',
-  'An end-to-end B2B2C SaaS platform serving as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.',
-  [
-    'Architected a multi-tenant data layer with PostgreSQL (Neon Serverless), Upstash Redis pub/sub, and Drizzle ORM for sub-second live scoring.',
-    'Integrated Better Auth for secure role-based access, Razorpay for financial transactions, and Inngest to orchestrate asynchronous background jobs.'
-  ],
-  'Next.js 16, React 19, PostgreSQL (Neon Serverless), Upstash Redis, Drizzle ORM, Better Auth, Razorpay, Inngest, Tailwind CSS v4',
-  'https://github.com/trizocommunity/greenroom',
-  'https://greenroomfestivals.in',
-  true
-);
-
-// 2. Haber AI (Highlighted Production SaaS)
+// 1. Haber AI (Highlighted Production SaaS)
 renderProject(
   'Haber AI',
   'Multi-Tenant Pediatric Clinic Operations & Therapy SaaS',
   'PRODUCTION SAAS',
-  'A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.',
+  'Multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.',
   [
-    'Modular Prisma data layer partitioning clinical entities (Child, Guardian, ConsentRecord, SensoryProfile, TreatmentPlan) with strict multi-tenant isolation.',
-    'Compliant with India DPDP regulations featuring granular multi-tier guardian consent (treatment, data processing, media) and localized retention.',
+    'Modular Prisma data layer partitioning clinical entities with strict multi-tenant isolation and India DPDP-compliant multi-tier consent.',
     'Bidirectional webhook engine capturing live therapy-game telemetry (attention span, motor coordination) directly into active session dashboards.'
   ],
   'React 19, Hono, tRPC v11, Prisma ORM, PostgreSQL, TanStack Router, Zustand, Tailwind CSS, Docker',
-  'https://github.com/galamine/haber',
+  null,
   'http://app.haberspecialisto.com/',
   true
 );
 
-// 3. Naadi Loop (Highlighted Hackathon Build)
+// 2. Greenroom (Highlighted Flagship)
 renderProject(
-  'Naadi Loop',
-  'Care Follow-Up & Clinical Journey Platform',
-  'HACKATHON BUILD',
-  'A provider-verified care follow-up engine converting medical instructions into trackable care journeys—preventing patients from getting lost between prescription and recovery.',
+  'Greenroom',
+  'Festival-Management SaaS & Centralized Operating System',
+  'FLAGSHIP SAAS',
+  'End-to-end B2B2C SaaS platform serving as a centralized operating system for festival organizers to manage ticketing, scheduling, scoring, and payments.',
   [
-    'AI-driven medical document ingestion pipeline extracting MEDICATION, TEST, REFERRAL, and FOLLOW_UP actions with strict source provenance linking.',
-    'Two mandatory human gates: Provider Verification before patient activation, and Clinical Review before closing review-bearing actions.',
-    'Rule-based care gap monitor surfacing overdue milestones, unreviewed diagnostic files, and patient help requests directly on provider triage boards.'
+    'Multi-tenant data layer with PostgreSQL (Neon Serverless), Upstash Redis pub/sub, and Drizzle ORM for sub-second live scoring.',
+    'Integrated Better Auth for RBAC, Razorpay for payments, and Inngest to orchestrate asynchronous background jobs.'
   ],
-  'React 19, Hono, tRPC, Drizzle ORM, Neon Postgres, TanStack Router, Gemini AI, Tailwind v4, TypeScript',
-  'https://github.com/swabah/naadiloop',
-  'https://naadiloop.vercel.app/',
+  'Next.js 16, React 19, PostgreSQL (Neon Serverless), Upstash Redis, Drizzle ORM, Better Auth, Razorpay, Inngest, Tailwind CSS v4',
+  null,
+  'https://greenroomfestivals.in',
+  true
+);
+
+// 3. Meemloo (Highlighted Multi-Tenant Academy Platform)
+renderProject(
+  'Meemloo',
+  'Multi-Tenant Academic Operations Platform',
+  'FEATURED SAAS',
+  'Multi-tenant academic operations application for Quran academies and tuition centres—managing people, programme offerings, admissions, classes, attendance, and learning evidence.',
+  [
+    'Built a 71-model Prisma PostgreSQL schema and 27 tRPC namespaces with strict role-based and resource-scoped access across 6 roles.',
+    'Preserves historical learning evidence across batch transfers and supports dual auth (adult email OTP & student academy-code/PIN).'
+  ],
+  'React 19, Hono, tRPC, Prisma, PostgreSQL, HeroUI v3, Tailwind v4, TanStack Router, Zustand, Electron',
+  null,
+  'https://meemloo.vercel.app/',
   true
 );
 
@@ -329,62 +313,107 @@ renderProject(
   'Mirqat Institute',
   'Bilingual Qur\'an Academy Landing & Enrolment Engine',
   'FEATURED CLIENT',
-  'High-performance marketing and student enrolment website built with zero runtime client framework bloat.',
+  'High-performance marketing and student enrolment platform built with zero runtime client framework bloat.',
   [
-    'Achieved 100/100 Google Lighthouse performance score by leveraging Astro\'s zero-JS-by-default architecture and Motion animations.',
-    'Bilingual English & Malayalam routing with dynamic client-side WhatsApp enrolment links and self-hosted Somar Sans dual-script web fonts.'
+    'Built a fast static-first marketing and enrolment site using Astro\'s zero-JS-by-default architecture and Motion animations.',
+    'Bilingual English & Malayalam routing with dynamic WhatsApp enrolment flows and SEO / Schema.org optimization.'
   ],
-  'Astro 5, TypeScript, Motion, Markdown, Somar Sans Web Fonts, Vercel',
-  'https://github.com/mirqatinstitute/mirqatinstitute',
+  'Astro, TypeScript, Motion, Tailwind CSS, Markdown, Vercel, SEO / Schema.org',
+  null,
   'https://mirqatinstitute.vercel.app',
   true
 );
 
-// 5. Royal Jet Travels (Highlighted Production PWA)
+// 5. Royal Jet Travels (Highlighted Client Project)
 renderProject(
   'Royal Jet Travels',
   'Travel Agency Platform with PWA & Cloudinary Media Pipeline',
-  'PRODUCTION PWA',
-  'Comprehensive travel booking platform featuring offline PWA capabilities and dynamic package customization.',
+  'FEATURED CLIENT',
+  'Travel agency platform with package management, offline PWA support, and Cloudinary media pipeline.',
   [
-    'Architected an offline-first travel booking progressive web app (PWA) with Workbox service workers and Supabase auth.',
-    'Engineered an automated Cloudinary media transformation pipeline optimizing high-resolution tour imagery for low-latency delivery.'
+    'Architected an offline-first travel booking PWA with Supabase auth and dynamic package customization.',
+    'Engineered an automated Cloudinary media transformation pipeline optimizing tour imagery for low-latency delivery.'
   ],
-  'Next.js 16, React 19, TypeScript, Tailwind CSS v4, Supabase, Cloudinary, Workbox',
-  'https://github.com/galamine/royaljet-travels',
+  'Next.js 16, React 19, Supabase, Tailwind v4, PWA, Cloudinary',
+  null,
   'https://royaljet-travels.vercel.app',
   true
 );
 
-// 6. Present AI
+// 6. Orbli
+renderProject(
+  'Orbli',
+  'Personal AI Memory App & Zoomable Bubble World',
+  null,
+  null,
+  [
+    'Sub-3s capture loop (PWA share target, WhatsApp Cloud API, voice, photo) with Inngest enrichment, 1536-dim pgvector embeddings, and d3-force bubble canvas.'
+  ],
+  'Next.js, TypeScript, PostgreSQL, Drizzle ORM, pgvector, Gemini API, d3-force, Inngest, Better Auth',
+  null,
+  'https://orbli.vercel.app/',
+  false
+);
+
+// 7. FinSight AI
+renderProject(
+  'FinSight AI',
+  'RAG-Driven Personal Finance Manager',
+  null,
+  null,
+  [
+    '3-tier MERN + Bun platform using Gemini 2.5 Pro, LangChain, and MongoDB Atlas Vector Search for user-scoped conversational analytics and Chart.js insights.'
+  ],
+  'React.js, Node.js, Express.js, Bun, MongoDB Atlas, LangChain, Gemini 2.5 Pro, Chart.js, Tailwind CSS',
+  'https://github.com/swabah/FINSIGHT-AI',
+  'https://finsight-ai-frontend-ivory.vercel.app/',
+  false
+);
+
+// 8. Naadi Loop
+renderProject(
+  'Naadi Loop',
+  'Care Follow-Up & Clinical Journey Platform',
+  null,
+  null,
+  [
+    'Provider-verified care follow-up engine extracting medical actions with Gemini AI provenance linking and deterministic clinical loop closure.'
+  ],
+  'React 19, Hono, tRPC, Drizzle ORM, Neon Postgres, TanStack Router, Gemini AI, Tailwind v4',
+  null,
+  'https://naadiloop.vercel.app/',
+  false
+);
+
+// 9. Present AI
 renderProject(
   'Present AI',
   'AI-Powered Event Asset Management & Discovery Platform',
   null,
   null,
   [
-    'Automated facial recognition pipeline matching attendee biometric profiles across 50,000+ event photos in real time.'
+    'Automated facial recognition pipeline matching attendee profiles across event photo galleries.'
   ],
   'Next.js, TypeScript, Face-api.js, AWS Rekognition, Node.js, Express, PostgreSQL, Redis',
-  'https://github.com/swabah/presentai',
+  null,
   'https://present-ai-psi.vercel.app',
   false
 );
 
-// 7. IMS
-renderProject(
-  'IMS',
-  'Centralized Institution Management System',
-  null,
-  null,
-  [
-    'Multi-role administrative workflows, fee tracking, and academic records management with Prisma and PostgreSQL.'
-  ],
-  'Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma ORM',
-  'https://github.com/swabah/IMS',
-  'https://ims-phi-three.vercel.app',
-  false
-);
+// CERTIFICATES
+addSectionHeader('CERTIFICATES');
+doc.moveDown(0.12);
+
+doc.font('Helvetica-Bold').fontSize(8.2).fillColor(PRIMARY).text('Strategic Planning in the AI Age', 40, doc.y, { continued: true });
+doc.font('Helvetica').fontSize(8.0).fillColor(ACCENT).text('  •  HP LIFE | HP Foundation', { continued: true });
+doc.font('Helvetica').fontSize(7.6).fillColor(MUTED).text('  (18 Nov 2026)');
+doc.font('Helvetica').fontSize(7.4).fillColor(MUTED).text('Certificate of Completion — Strategic planning frameworks & AI tools for business decision-making. Serial: d4e90cff-caff-470d-af54-5bf22b51d0d0', 40, doc.y + 0.6, { width: contentWidth });
+
+doc.moveDown(0.15);
+doc.font('Helvetica-Bold').fontSize(8.2).fillColor(PRIMARY).text('Vibe Coding Workshop', 40, doc.y, { continued: true });
+doc.font('Helvetica').fontSize(8.0).fillColor(ACCENT).text('  •  Codesap Ventures (10th Anniversary)', { continued: true });
+doc.font('Helvetica').fontSize(7.6).fillColor(MUTED).text('  (18 Oct 2025 · Calicut)');
+doc.font('Helvetica').fontSize(7.4).fillColor(MUTED).text('Certificate of Participation — Active participation in the Vibe Coding Workshop held by Codesap Ventures.', 40, doc.y + 0.6, { width: contentWidth });
 
 // LANGUAGES
 addSectionHeader('LANGUAGES');
