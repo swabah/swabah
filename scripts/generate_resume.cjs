@@ -265,10 +265,10 @@ renderProject(
   'Haber AI',
   'Multi-Tenant Pediatric Clinic Operations & Therapy SaaS',
   'PRODUCTION SAAS',
-  'Multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.',
+  'Multi-tenant pediatric clinic operations platform covering intake, guardian consent, assessments, treatment plans, and therapy-game telemetry.',
   [
-    'Modular Prisma data layer partitioning clinical entities with strict multi-tenant isolation and India DPDP-compliant multi-tier consent.',
-    'Bidirectional webhook engine capturing live therapy-game telemetry (attention span, motor coordination) directly into active session dashboards.'
+    'Partitioned clinical entities in Prisma with strict multi-tenant isolation and India DPDP-compliant multi-tier consent.',
+    'Built a bidirectional webhook engine streaming live therapy-game metrics into active clinical session dashboards.'
   ],
   'React 19, Hono, tRPC v11, Prisma ORM, PostgreSQL, TanStack Router, Zustand, Tailwind CSS, Docker',
   null,
@@ -281,12 +281,12 @@ renderProject(
   'Greenroom',
   'Festival-Management SaaS & Centralized Operating System',
   'FLAGSHIP SAAS',
-  'End-to-end B2B2C SaaS platform serving as a centralized operating system for festival organizers to manage ticketing, scheduling, scoring, and payments.',
+  'End-to-end B2B2C festival operating system for ticketing, multi-stage scheduling, live scoring, and payments.',
   [
-    'Multi-tenant data layer with PostgreSQL (Neon Serverless), Upstash Redis pub/sub, and Drizzle ORM for sub-second live scoring.',
-    'Integrated Better Auth for RBAC, Razorpay for payments, and Inngest to orchestrate asynchronous background jobs.'
+    'Engineered a multi-tenant PostgreSQL (Neon), Upstash Redis SSE, and Drizzle ORM pipeline for real-time stage scoring.',
+    'Integrated Better Auth RBAC, Razorpay payments, and Inngest background jobs for ticketing and automated communications.'
   ],
-  'Next.js 16, React 19, PostgreSQL (Neon Serverless), Upstash Redis, Drizzle ORM, Better Auth, Razorpay, Inngest, Tailwind CSS v4',
+  'Next.js 16, React 19, PostgreSQL (Neon), Upstash Redis, Drizzle ORM, Better Auth, Razorpay, Inngest, Tailwind v4',
   null,
   'https://greenroomfestivals.in',
   true
@@ -297,10 +297,10 @@ renderProject(
   'Meemloo',
   'Multi-Tenant Academic Operations Platform',
   'FEATURED SAAS',
-  'Multi-tenant academic operations application for Quran academies and tuition centres—managing people, programme offerings, admissions, classes, attendance, and learning evidence.',
+  'Multi-tenant academic operations platform for Quran academies and tuition centres—from admissions and roll call to progress reports.',
   [
-    'Built a 71-model Prisma PostgreSQL schema and 27 tRPC namespaces with strict role-based and resource-scoped access across 6 roles.',
-    'Preserves historical learning evidence across batch transfers and supports dual auth (adult email OTP & student academy-code/PIN).'
+    'Designed a 71-model Prisma PostgreSQL schema and 27 tRPC namespaces with contextual role access across 6 user roles.',
+    'Separated permanent student records from independent programme enrollments and dated batch transfers with dual OTP/PIN auth.'
   ],
   'React 19, Hono, tRPC, Prisma, PostgreSQL, HeroUI v3, Tailwind v4, TanStack Router, Zustand, Electron',
   null,
@@ -313,10 +313,10 @@ renderProject(
   'Mirqat Institute',
   'Bilingual Qur\'an Academy Landing & Enrolment Engine',
   'FEATURED CLIENT',
-  'High-performance marketing and student enrolment platform built with zero runtime client framework bloat.',
+  'Client web platform for an online Qur\'an academy engineered for fast mobile loading and direct student enrolment.',
   [
-    'Built a fast static-first marketing and enrolment site using Astro\'s zero-JS-by-default architecture and Motion animations.',
-    'Bilingual English & Malayalam routing with dynamic WhatsApp enrolment flows and SEO / Schema.org optimization.'
+    'Built a static-first Astro site with Motion scroll animations and minimal client-side JavaScript.',
+    'Implemented bilingual English & Malayalam routing, Schema.org SEO, and pre-filled WhatsApp enrolment flows.'
   ],
   'Astro, TypeScript, Motion, Tailwind CSS, Markdown, Vercel, SEO / Schema.org',
   null,
@@ -329,10 +329,10 @@ renderProject(
   'Royal Jet Travels',
   'Travel Agency Platform with PWA & Cloudinary Media Pipeline',
   'FEATURED CLIENT',
-  'Travel agency platform with package management, offline PWA support, and Cloudinary media pipeline.',
+  'Client travel agency platform featuring dynamic package management, offline PWA support, and media optimization.',
   [
-    'Architected an offline-first travel booking PWA with Supabase auth and dynamic package customization.',
-    'Engineered an automated Cloudinary media transformation pipeline optimizing tour imagery for low-latency delivery.'
+    'Built an offline-ready PWA storefront and booking workflow backed by Supabase authentication and PostgreSQL.',
+    'Integrated a Cloudinary media pipeline for responsive, fast-loading tour and destination galleries.'
   ],
   'Next.js 16, React 19, Supabase, Tailwind v4, PWA, Cloudinary',
   null,
@@ -347,7 +347,7 @@ renderProject(
   null,
   null,
   [
-    'Sub-3s capture loop (PWA share target, WhatsApp Cloud API, voice, photo) with Inngest enrichment, 1536-dim pgvector embeddings, and d3-force bubble canvas.'
+    'Sub-3-second capture loop (PWA share, WhatsApp, voice, photo) with Inngest enrichment, 1536-dim pgvector search, and a d3-force bubble canvas.'
   ],
   'Next.js, TypeScript, PostgreSQL, Drizzle ORM, pgvector, Gemini API, d3-force, Inngest, Better Auth',
   null,
@@ -362,10 +362,10 @@ renderProject(
   null,
   null,
   [
-    '3-tier MERN + Bun platform using Gemini 2.5 Pro, LangChain, and MongoDB Atlas Vector Search for user-scoped conversational analytics and Chart.js insights.'
+    'RAG-driven personal finance dashboard using Gemini 2.5 Pro, LangChain, and MongoDB Atlas Vector Search for user-scoped Q&A and Chart.js insights.'
   ],
   'React.js, Node.js, Express.js, Bun, MongoDB Atlas, LangChain, Gemini 2.5 Pro, Chart.js, Tailwind CSS',
-  'https://github.com/swabah/FINSIGHT-AI',
+  null,
   'https://finsight-ai-frontend-ivory.vercel.app/',
   false
 );
@@ -377,7 +377,7 @@ renderProject(
   null,
   null,
   [
-    'Provider-verified care follow-up engine extracting medical actions with Gemini AI provenance linking and deterministic clinical loop closure.'
+    'Provider-verified care follow-up engine extracting medical actions with Gemini AI provenance linking and clinician sign-off before closure.'
   ],
   'React 19, Hono, tRPC, Drizzle ORM, Neon Postgres, TanStack Router, Gemini AI, Tailwind v4',
   null,
@@ -392,7 +392,7 @@ renderProject(
   null,
   null,
   [
-    'Automated facial recognition pipeline matching attendee profiles across event photo galleries.'
+    'AI-powered event photo platform matching attendee faces across event galleries to deliver personalized photo collections.'
   ],
   'Next.js, TypeScript, Face-api.js, AWS Rekognition, Node.js, Express, PostgreSQL, Redis',
   null,
