@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Section } from "./Section";
-import { Github, ExternalLink, ArrowRight } from "lucide-react";
+import { Github, ExternalLink, ArrowRight, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects } from "@/data/projects";
 
@@ -60,7 +60,7 @@ const ProjectCard = ({ p, i }: { p: (typeof projects)[0]; i: number }) => {
 				>
 					{/* Cross lines pattern highlight */}
 					<div
-						className="absolute inset-3 sm:inset-4 pointer-events-none z-0 rounded-2xl border border-white/5 bg-background/50 transition-all duration-700 opacity-40 group-hover:opacity-80"
+						className="absolute inset-3 sm:inset-4 pointer-events-none z-0 rounded-2xl border border-border/60 bg-background/50 transition-all duration-700 opacity-40 group-hover:opacity-80"
 						style={{
 							transform: "translateZ(0px)",
 							backgroundImage:
@@ -79,9 +79,10 @@ const ProjectCard = ({ p, i }: { p: (typeof projects)[0]; i: number }) => {
 
 					{p.featured && (
 						<span
-							className="absolute top-4 left-4 sm:top-6 sm:left-6 text-[8px] sm:text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded-md bg-background/80 backdrop-blur-md border border-primary/50 text-primary shadow-xl"
+							className="absolute top-4 left-4 sm:top-6 sm:left-6 inline-flex items-center gap-1 text-[8px] sm:text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded-md bg-background/80 backdrop-blur-md border border-primary/50 text-primary shadow-xl"
 							style={{ transform: "translateZ(30px)" }}
 						>
+							<Star className="h-2.5 w-2.5 fill-primary text-primary" />
 							Featured
 						</span>
 					)}
@@ -161,9 +162,11 @@ export const Projects = () => (
 		description="A snapshot of platforms, AI products, and experiments I've built — from MVPs to production."
 	>
 		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6 auto-rows-fr">
-			{projects.map((p, i) => (
-				<ProjectCard key={p.slug} p={p} i={i} />
-			))}
+			{[...projects]
+				.sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+				.map((p, i) => (
+					<ProjectCard key={p.slug} p={p} i={i} />
+				))}
 		</div>
 	</Section>
 );

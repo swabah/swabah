@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Section } from "./Section";
-import { Github, ExternalLink, ArrowRight } from "lucide-react";
+import { Github, ExternalLink, ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { projects } from "@/data/projects";
@@ -63,7 +63,7 @@ const ProjectCard = ({ p, i }: { p: (typeof projects)[0]; i: number }) => {
 				>
 					{/* Cross lines pattern highlight */}
 					<div
-						className="absolute inset-4 lg:inset-8 pointer-events-none z-0 rounded-2xl border border-white/5 bg-background/50 transition-all duration-700 opacity-40 group-hover:opacity-80"
+						className="absolute inset-4 lg:inset-8 pointer-events-none z-0 rounded-2xl border border-border/60 bg-background/50 transition-all duration-700 opacity-40 group-hover:opacity-80"
 						style={{
 							transform: "translateZ(0px)",
 							backgroundImage:
@@ -83,9 +83,10 @@ const ProjectCard = ({ p, i }: { p: (typeof projects)[0]; i: number }) => {
 					{/* Decorative elements */}
 					{p.featured && (
 						<span
-							className="absolute top-4 left-4 lg:top-12 lg:left-12 z-30 text-[9px] sm:text-xs font-mono uppercase tracking-widest px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-background/80 backdrop-blur-md border border-primary/50 text-primary shadow-xl"
+							className="absolute top-4 left-4 lg:top-12 lg:left-12 z-30 inline-flex items-center gap-1.5 text-[9px] sm:text-xs font-mono uppercase tracking-widest px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-background/80 backdrop-blur-md border border-primary/50 text-primary shadow-xl"
 							style={{ transform: "translateZ(30px)" }}
 						>
+							<Star className="h-3 w-3 fill-primary text-primary" />
 							Featured
 						</span>
 					)}
@@ -157,9 +158,12 @@ export const ProjectsPreview = () => (
 		description="A selection of high-impact platforms, intelligent systems, and scalable web apps."
 	>
 		<div className="flex flex-col gap-6 sm:gap-10 mb-10 sm:mb-12 pt-4 sm:pt-6">
-			{projects.slice(0, 3).map((p, i) => (
-				<ProjectCard key={p.slug} p={p} i={i} />
-			))}
+			{projects
+				.filter((p) => p.featured)
+				.slice(0, 3)
+				.map((p, i) => (
+					<ProjectCard key={p.slug} p={p} i={i} />
+				))}
 		</div>
 
 		<div className="flex justify-center mt-6 sm:mt-8">

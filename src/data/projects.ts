@@ -28,13 +28,128 @@ export type CaseStudy = {
 
 export const projects: Project[] = [
   {
+    slug: "finsight-ai",
+    name: "FinSight AI",
+    description: "A RAG-driven personal finance manager combining a modern web dashboard with Retrieval-Augmented Generation so you can converse with your financial data, auto-categorize transactions, and generate live visual analytics.",
+    tech: ["React", "Node.js", "Express.js", "Bun", "MongoDB Atlas", "LangChain", "Gemini 2.5 Pro", "Tailwind CSS", "Chart.js"],
+    github: "https://github.com/swabah/FINSIGHT-AI",
+    live: "https://finsight-ai-frontend-ivory.vercel.app/",
+    caseStudy: {
+      overview: "FinSight AI is a next-generation personal finance manager built to move beyond standard spreadsheet tracking. By combining a modern React dashboard with Retrieval-Augmented Generation (RAG) powered by Gemini 2.5 Pro and LangChain, FinSight AI lets users ask natural-language questions about their own financial data—such as monthly food spend or savings progress—and receive personalized insights or trigger autonomous actions.",
+      problem: "Traditional personal finance trackers rely on manual spreadsheet entry and rigid filters, making it tedious to extract quick answers about spending habits or cash-flow trends. Meanwhile, generic AI chatbots lack access to personal transaction history and risk hallucinating numbers when not grounded in verified user data.",
+      solution: "Architected a 3-tier MERN monorepo accelerated by Bun on the backend and Vite on the frontend. Integrated MongoDB Atlas Vector Search with LangChain and Gemini embeddings (`gemini-embedding-001`) so every AI response is strictly grounded in user-scoped vector similarity retrieval. Added autonomous tool-style capabilities allowing the assistant to parse natural language to log expenses, query balances, and render native Chart.js visualizations on the fly.",
+      challenges: [
+        "Eliminating AI hallucinations by strictly grounding Gemini 2.5 Pro responses in retrieved personal transaction history via MongoDB Atlas Vector Search",
+        "Enforcing strict multi-user data isolation so every vector similarity query is scoped exclusively to the authenticated user ID",
+        "Enabling natural-language actions that safely parse user prompts to add expenses, query balances, and render native Chart.js components dynamically",
+        "Supporting batch transaction uploads with intelligent auto-categorization and robust validation across a unified NPM Workspaces monorepo"
+      ],
+      techStack: {
+        frontend: ["React.js", "Vite", "Tailwind CSS", "Base UI", "Chart.js", "React Router"],
+        backend: ["Node.js", "Express.js", "Bun", "MongoDB Atlas (Storage + Vector Store)", "Mongoose ODM", "JWT Auth", "bcryptjs"],
+        ai: ["Gemini 2.5 Pro", "Gemini Embedding (gemini-embedding-001)", "LangChain", "@langchain/google-genai", "RAG Pipeline"],
+        tools: ["NPM Workspaces", "Concurrently", "Render", "Vercel"]
+      },
+      features: [
+        "Context-Aware AI Chatbot (RAG): Grounded in personal transaction history via vector similarity search with zero hallucinated numbers",
+        "Autonomous AI Actions: Natural-language expense logging, balance queries, and on-demand chart rendering",
+        "Smart Transaction Management: Full CRUD for income and expenses, intelligent auto-categorization, and batch uploading with validation",
+        "Real-Time Visual Analytics: Dynamic Chart.js pie charts for category breakdowns and bar graphs for monthly cash-flow trends",
+        "Bank-Grade Security: Stateless JWT authentication, bcryptjs password hashing, and user-scoped vector search isolation"
+      ],
+      results: [
+        "Built a complete 3-tier RAG finance platform with user-scoped MongoDB Atlas Vector Search",
+        "Unified frontend and backend development in an NPM Workspaces monorepo with Bun-accelerated API execution",
+        "Delivered instant conversational insights and dynamic Chart.js visualizations directly from natural-language prompts"
+      ],
+      timeline: "BCA Academic Project (IGNOU) / 2026",
+      role: "Full Stack & AI Engineer"
+    }
+  },
+  {
+    slug: "orbli",
+    name: "Orbli",
+    description: "A personal AI memory app that captures anything in under 3 seconds, organizes your digital life, clothes, books, links, and goals automatically, and visualizes it as a zoomable bubble world.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "pgvector", "Gemini API", "d3-force", "Inngest", "Better Auth", "Tailwind CSS"],
+    live: "https://orbli.vercel.app/",
+    featured: true,
+    caseStudy: {
+      overview: "Orbli is a personal AI agent that holds everything about your stuff, choices, and digital life—clothes, books, packing lists, social accounts, saved videos, people, and goals—and presents it as an interactive, zoomable bubble world. Every organizer app dies at data entry; Orbli flips that by keeping capture under 3 seconds while the agent handles tagging, organizing, recall, and timely nudges.",
+      problem: "Personal knowledge and life-tracking tools fail when users have to manually categorize, tag, and file every item. Notes, saved videos, packing lists, and reminders end up scattered across WhatsApp chats, bookmarks, and camera rolls with no unified way to recall them when they matter.",
+      solution: "Designed a full-stack Next.js App Router platform backed by PostgreSQL, Drizzle ORM, and pgvector (`gemini-embedding-2`, 1536 dims). Built a sub-3-second capture loop supporting PWA share targets, WhatsApp Cloud API inbound messages, YouTube Data API, photos, and voice. Background Inngest jobs enrich, tag, embed, and schedule smart nudges using Gemini models while d3-force and Framer Motion render the memory graph as a zoomable bubble canvas.",
+      challenges: [
+        "Designing a sub-3-second capture pipeline across PWA share targets, WhatsApp Cloud API, voice, and photos without manual filing friction",
+        "Rendering a smooth, zoomable d3-force + Framer Motion bubble world with an automatic canvas fallback when nodes exceed 200 items",
+        "Orchestrating asynchronous enrichment, 1536-dim Gemini vector embeddings, and smart nudges via Inngest queues and crons",
+        "Building a multi-user-safe architecture from day one with Better Auth, Drizzle ORM, and pgvector semantic search"
+      ],
+      techStack: {
+        frontend: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "Framer Motion", "d3-force", "PWA Share Target"],
+        backend: ["Next.js Route Handlers & Server Actions", "PostgreSQL", "Drizzle ORM", "pgvector", "Better Auth", "Inngest"],
+        ai: ["Gemini API (Tool Calling, Vision, Audio)", "Gemini 3.5 Flash Lite (Tagger/Nudger)", "Gemini 4 Hydrogen (Assistant/Planner)", "gemini-embedding-2 (1536 dims)"],
+        tools: ["Turborepo", "pnpm", "Neon", "Vercel", "Docker", "GitHub Actions CI", "WhatsApp Cloud API", "YouTube Data API"]
+      },
+      features: [
+        "Sub-3-Second Capture Loop: Save via PWA share target, WhatsApp inbound messages, photo, voice, or links",
+        "Zoomable Bubble World: Interactive d3-force and Framer Motion spatial canvas with high-node-count canvas fallback",
+        "Autonomous Agent Organization: Background Inngest pipelines enrich items, assign AI tags, and generate 1536-dim vector embeddings",
+        "Ask Orb & Smart Nudges: Semantic recall across everything you've saved plus timely reminders only when they matter",
+        "Multi-Modal Understanding: Supports text, images, audio, and YouTube links via Gemini vision, audio, and tool calling"
+      ],
+      results: [
+        "Established a clean monorepo foundation (`apps/web`, `packages/db`, `packages/jobs`) with end-to-end TypeScript safety",
+        "Unified semantic recall, automated AI tagging, and proactive nudges around a single Capture → Organize → Recall → Act loop",
+        "Deployed live PWA-first web experience on Vercel backed by Neon Postgres and pgvector"
+      ],
+      timeline: "v0.2 Foundation / 2026",
+      role: "Founder & Full Stack AI Engineer"
+    }
+  },
+  {
+    slug: "golive",
+    name: "GoLiveHere",
+    description: "Turn a website launch into a live moment. Pre-loads your new site in the background and reveals it instantaneously with launch animations when the leader presses the buzzer—via keyboard, clicker, or QR phone remote.",
+    tech: ["Next.js 15", "React 19", "TypeScript", "Supabase", "Supabase Realtime", "Resend", "Web Audio API", "Vercel"],
+    github: "https://github.com/swabah/golive",
+    live: "https://golivehere.vercel.app/",
+    caseStudy: {
+      overview: "GoLiveHere is a web app for launching a website in front of a live audience. Organizers add the site, customize branding and a launch animation, and put the show on the big screen. When the leader presses the buzzer, the animation plays and the new site appears instantaneously because it has been loading in a hidden full-screen frame the entire time.",
+      problem: "Live website reveals at events and conferences often suffer from awkward loading spinners, browser tabs, or clumsy screen-switching in front of an audience—killing the excitement of the launch moment.",
+      solution: "Built with Next.js 15 (App Router), React 19, and Supabase. Engineered a ShowRunner stage that pre-loads the target URL in a hidden full-screen iframe during the pre-show check, runs one of four launch animations (Countdown, Curtain Reveal, Hyperspace, or Confetti Burst) with Web Audio API sound effects, and triggers instant reveal via keyboard, presentation clicker, or a zero-login QR phone remote powered by Supabase Realtime.",
+      challenges: [
+        "Pre-loading target websites cleanly while checking X-Frame-Options and Content-Security-Policy frame-ancestors server-side via a hardened `/api/embed-check` endpoint",
+        "Preventing SSRF in the embed check by resolving target addresses, blocking private/internal networks, and validating every manual redirect hop",
+        "Delivering a zero-login, low-latency phone remote buzzer using 128-bit ephemeral codes over Supabase Realtime broadcast and presence",
+        "Enforcing strict launch data isolation with Supabase Postgres Row-Level Security (RLS) and regenerable private show tokens"
+      ],
+      techStack: {
+        frontend: ["Next.js 15 (App Router)", "React 19", "TypeScript", "Plain CSS Design Tokens", "Lucide Icons", "Canvas Starfield & Confetti", "Web Audio API"],
+        backend: ["Supabase Auth", "Supabase Postgres (RLS)", "Supabase Storage", "Supabase Realtime", "Resend SMTP"],
+        tools: ["Vercel", "Turbopack", "WCAG 2.2 AA Design System"]
+      },
+      features: [
+        "Instant Reveal: Target site loads in a hidden full-screen frame as soon as the show opens so the room never sees a loading screen",
+        "Four Launch Animations: Countdown, Curtain Reveal, Hyperspace, and Confetti Burst with Web Audio sound effects and celebration",
+        "Multi-Input Buzzer & QR Phone Remote: Trigger via click, Space/Enter, presentation clicker, or any phone scanning the QR code—no app or login needed",
+        "Pre-Show Check & Rehearsal Mode: Verify site embedding, phone remote connection, and speakers before going live, plus unlimited rehearsals",
+        "Private Show Links & Embed Check: Regenerable token-based show URLs and server-side header inspection with automatic fallback for non-embeddable sites"
+      ],
+      results: [
+        "Shipped a complete launch-stage experience with public `/demo` mode supporting all four animation themes",
+        "Secured multi-user launches with Postgres RLS, 128-bit ephemeral remote codes, and SSRF-safe embed checking",
+        "Deployed to production on Vercel with custom token-based WCAG 2.2 AA design system"
+      ],
+      timeline: "Production Launch / 2026",
+      role: "Creator & Full Stack Engineer"
+    }
+  },
+  {
     slug: "naadiloop",
     name: "Naadi Loop",
     description: "Built during an intensive hackathon, Naadi Loop is a provider-verified care follow-up engine converting medical instructions into trackable care journeys—preventing patients from getting lost between prescription and recovery.",
     tech: ["React 19", "Hono", "tRPC", "Drizzle ORM", "Neon Postgres", "TanStack Router", "Gemini AI", "Tailwind v4", "TypeScript"],
     github: "https://github.com/swabah/naadiloop",
     live: "https://naadiloop.vercel.app/",
-    featured: true,
     caseStudy: {
       overview: "Engineered during an intensive hackathon sprint, Naadi Loop is a specialized care follow-up platform designed to prevent patients from falling through the cracks between receiving clinical instructions and completing recovery. Rather than attempting to serve as a monolithic Electronic Health Record (EHR) system, Naadi Loop focuses exclusively on the critical post-visit transition: extracting structured care actions from discharge summaries, prescriptions, and lab referrals, enforcing mandatory provider-in-the-loop verification, and driving deterministic loop closure until every medicine, lab test, report, and clinical review is definitively resolved.",
       problem: "Following a clinical consultation or hospital discharge, patients leave with instructions fragmented across paper prescriptions, discharge summaries, physical lab slips, and verbal advice. Managing this multi-step journey falls entirely on the patient alone. Concurrently, healthcare providers operate in complete blindness—possessing zero visibility into whether prescribed lab tests were taken, specialist referrals were attended, or abnormal diagnostic reports were ever reviewed. This care coordination breakdown leads to silent treatment abandonment, delayed interventions, and preventable readmissions.",
@@ -79,7 +194,6 @@ export const projects: Project[] = [
     name: "Haber AI",
     description: "A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.",
     tech: ["React 19", "Hono", "tRPC v11", "Prisma", "PostgreSQL", "TanStack Router", "Zustand", "Tailwind CSS", "Docker"],
-    github: "https://github.com/galamine/haber",
     live: "http://app.haberspecialisto.com/",
     featured: true,
     caseStudy: {
@@ -125,7 +239,6 @@ export const projects: Project[] = [
     name: "Greenroom",
     description: "An end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.",
     tech: ["Next.js 16", "React 19", "PostgreSQL", "Upstash Redis", "Drizzle ORM", "Better Auth", "Razorpay", "Inngest", "Tailwind v4"],
-    github: "https://github.com/trizocommunity/greenroom",
     live: "https://greenroomfestivals.in",
     featured: true,
     caseStudy: {
@@ -173,7 +286,6 @@ export const projects: Project[] = [
     name: "Mirqat Institute",
     description: "A high-performance, bilingual marketing and student enrolment platform for an online Qur'an academy—built with Astro, Motion, and zero-JS client architecture.",
     tech: ["Astro", "TypeScript", "Motion", "Tailwind CSS", "Markdown", "Vercel", "SEO / Schema.org"],
-    github: "https://github.com/mirqatinstitute/mirqatinstitute",
     live: "https://mirqatinstitute.vercel.app",
     featured: true,
     caseStudy: {
@@ -219,7 +331,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "AI", "Face Recognition"],
     github: "https://github.com/swabah/presentai",
     live: "https://present-ai-psi.vercel.app",
-    featured: true,
     caseStudy: {
       overview: "Present AI is an innovative event photography platform that leverages facial recognition technology to automatically distribute photos to event attendees. The system captures photos at events, identifies attendees using AI, and delivers personalized photo galleries to each guest without manual intervention.",
       problem: "Event organizers struggle with photo distribution after events. Traditional methods require manual sorting and sharing, which is time-consuming and inefficient. Attendees often miss photos they appear in because they don't know where to find them. The process lacks personalization and automation.",
@@ -264,7 +375,6 @@ export const projects: Project[] = [
     name: "Royal Jet Travels",
     description: "Travel agency platform with package management, PWA support and Cloudinary media pipeline.",
     tech: ["Next.js 16", "React 19", "Supabase", "Tailwind v4", "PWA"],
-    github: "https://github.com/galamine/royaljet-travels",
     live: "https://royaljet-travels.vercel.app",
     featured: true,
     caseStudy: {
@@ -313,7 +423,6 @@ export const projects: Project[] = [
     tech: ["Next.js", "Shopify"],
     github: "https://github.com/kryvostore/kryvostore.in",
     live: "https://kryvostore.vercel.app",
-    featured: true,
     caseStudy: {
       overview: "Kryvo Store is a modern e-commerce storefront built on Shopify's headless architecture. The platform provides a seamless shopping experience with fast page loads, real-time inventory sync, and customizable product displays. It leverages Shopify's powerful backend while maintaining complete frontend flexibility.",
       problem: "Traditional Shopify themes limit design flexibility and performance. Store owners want custom user experiences without sacrificing Shopify's robust e-commerce features. The challenge is building a headless storefront that maintains real-time sync with Shopify's inventory, orders, and customer data while providing superior performance.",

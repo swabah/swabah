@@ -98,7 +98,7 @@ const ExperienceCard = ({
 					}}
 				/>
 
-				<div className="relative p-6 sm:p-9 rounded-[23px] bg-card/60 backdrop-blur-xl border border-white/5 overflow-hidden transition-all duration-500 hover:border-white/10">
+				<div className="relative p-6 sm:p-9 rounded-[23px] bg-card/60 backdrop-blur-xl border border-border/60 overflow-hidden transition-all duration-500 hover:border-border">
 					{/* Header Information */}
 					<div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 relative z-20 mb-6">
 						<div className="space-y-3">
@@ -123,7 +123,7 @@ const ExperienceCard = ({
 								</span>
 
 								{item.duration && (
-									<span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground/90 bg-white/[0.03] px-2.5 py-1 rounded-md border border-white/5">
+									<span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground/90 bg-foreground/[0.03] px-2.5 py-1 rounded-md border border-border/60">
 										<Clock className="w-3.5 h-3.5 text-primary/70" />
 										{item.duration}
 									</span>
@@ -160,7 +160,7 @@ const ExperienceCard = ({
 
 						{/* Timeline & Location Info */}
 						<div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-2 text-sm text-muted-foreground font-medium shrink-0">
-							<div className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-foreground/90 bg-white/[0.04] px-3.5 py-1.5 rounded-lg border border-white/5 shadow-sm">
+							<div className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-foreground/90 bg-foreground/[0.04] px-3.5 py-1.5 rounded-lg border border-border/60 shadow-sm">
 								<Calendar className="w-4 h-4 text-primary" />
 								{item.period}
 							</div>
@@ -194,11 +194,11 @@ const ExperienceCard = ({
 					)}
 
 					{/* Skills Pill Badges */}
-					<div className="pt-3 border-t border-white/5 flex flex-wrap gap-2 relative z-20">
+					<div className="pt-3 border-t border-border/60 flex flex-wrap gap-2 relative z-20">
 						{item.skills.map((skill: string) => (
 							<span
 								key={skill}
-								className="px-3 py-1 rounded-xl bg-white/[0.03] border border-white/5 text-xs font-mono font-medium text-muted-foreground/80 group-hover/card:border-primary/20 group-hover/card:text-foreground/90 hover:!border-primary hover:!text-primary transition-all duration-300"
+								className="px-3 py-1 rounded-xl bg-foreground/[0.03] border border-border/60 text-xs font-mono font-medium text-muted-foreground/80 group-hover/card:border-primary/20 group-hover/card:text-foreground/90 hover:!border-primary hover:!text-primary transition-all duration-300"
 							>
 								{skill}
 							</span>
@@ -254,7 +254,7 @@ export const Experience = ({ isPreview = false }: ExperienceProps) => {
 					return (
 						<div
 							key={i}
-							className="relative p-5 rounded-2xl bg-card/40 border border-white/5 backdrop-blur-md overflow-hidden group hover:border-primary/30 transition-all duration-300"
+							className="relative p-5 rounded-2xl bg-card/40 border border-border/60 backdrop-blur-md overflow-hidden group hover:border-primary/30 transition-all duration-300"
 						>
 							<div className="flex items-center gap-3">
 								<div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 text-primary group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-300">
@@ -310,7 +310,7 @@ export const Experience = ({ isPreview = false }: ExperienceProps) => {
 							className={`px-4 py-1.5 rounded-full text-xs font-medium font-mono transition-all duration-300 ${
 								isActive
 									? "bg-primary text-primary-foreground shadow-[0_0_12px_rgba(174,110,247,0.4)]"
-									: "bg-white/[0.03] text-muted-foreground hover:text-foreground hover:bg-white/[0.06] border border-white/5"
+									: "bg-foreground/[0.03] text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] border border-border/60"
 							}`}
 						>
 							{filter.label}
