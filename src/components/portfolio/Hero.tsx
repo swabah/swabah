@@ -2,12 +2,9 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import swabahImg from "@/assets/swabah-hero.png";
-import { isAIProject, projects } from "@/data/projects";
-import { socials as allSocials } from "@/data/profile";
+import swabahImg from "@/assets/swabah-hero.webp";
 import { ease } from "./primitives";
 
-const socials = allSocials.filter((s) => s.label !== "Instagram");
 const builds = ["SaaS platforms", "AI agents", "RAG pipelines", "business websites"];
 
 /* Cycles through phrases with a type-and-erase effect. */
@@ -77,12 +74,6 @@ export const Hero = () => {
 		mx.set((e.clientX - r.left) / r.width - 0.5);
 	};
 
-	const stats = [
-		{ n: projects.length, label: "projects" },
-		{ n: projects.filter((p) => p.live).length, label: "live" },
-		{ n: projects.filter(isAIProject).length, label: "AI products" },
-	];
-
 	return (
 		<section
 			id="home"
@@ -90,7 +81,7 @@ export const Hero = () => {
 			onMouseMove={onMove}
 			onMouseLeave={() => mx.set(0)}
 			style={{ ["--x" as string]: "70%", ["--y" as string]: "40%" }}
-			className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-olive text-paper"
+			className="relative isolate flex h-[100svh] min-h-[560px] flex-col overflow-hidden bg-olive text-paper"
 		>
 			{/* Cursor spotlight */}
 			<div
@@ -98,18 +89,10 @@ export const Hero = () => {
 				className="absolute inset-0 -z-10 [background:radial-gradient(700px_circle_at_var(--x)_var(--y),rgba(221,241,111,0.08),transparent_65%)]"
 			/>
 
-			<div className="container flex flex-1 flex-col lg:flex-row lg:items-center">
-				{/* Copy */}
-				<div className="relative z-10 pt-32 pb-10 lg:w-[58%] lg:py-32">
-					<motion.p {...rise(0.1)} className="flex items-center gap-2 text-sm font-medium text-olive-mist">
-						<span className="relative flex h-2 w-2">
-							<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
-							<span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-						</span>
-						Available for work · Kozhikode, Kerala
-					</motion.p>
-
-					<h1 className="mt-8 text-[clamp(3rem,7.6vw,7.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+			<div className="container flex min-h-0 flex-1 flex-col lg:justify-center">
+				{/* Copy: sizes follow the screen's height as well as its width */}
+				<div className="relative z-10 shrink-0 pt-[max(6rem,15svh)] lg:w-[56%] lg:pt-0">
+					<h1 className="text-[clamp(2.6rem,min(9vw,10svh),7.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
 						{[
 							<>Full Stack</>,
 							<>
@@ -129,17 +112,21 @@ export const Hero = () => {
 						))}
 					</h1>
 
-					<motion.p {...rise(0.55)} className="mt-7 max-w-md text-lg leading-relaxed text-olive-mist">
-						I'm <span className="font-script text-2xl text-lime">Ahmed Swabah</span>. I build{" "}
+					<motion.p
+						{...rise(0.55)}
+						className="mt-[clamp(1rem,3svh,2rem)] text-[clamp(1rem,2.3svh,1.25rem)] leading-relaxed text-olive-mist"
+					>
+						I'm <span className="font-script text-[1.35em] text-lime">Ahmed Swabah</span>. I build{" "}
 						<span className="whitespace-nowrap font-semibold text-paper">
 							{typed}
 							<span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-blink bg-lime" />
 						</span>
-						<br />
-						from the interface to the AI behind it.
 					</motion.p>
 
-					<motion.div {...rise(0.7)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+					<motion.div
+						{...rise(0.7)}
+						className="mt-[clamp(1.5rem,5svh,3rem)] flex flex-wrap items-center gap-x-6 gap-y-4"
+					>
 						<Magnetic>
 							<Link
 								to="/projects"
@@ -161,43 +148,15 @@ export const Hero = () => {
 							<ArrowUpRight className="h-4 w-4" />
 						</Link>
 					</motion.div>
-
-					<motion.div
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ duration: 0.8, delay: 0.95 }}
-						className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-olive-mist"
-					>
-						{stats.map((s) => (
-							<span key={s.label}>
-								<span className="font-bold text-lime">{s.n}</span> {s.label}
-							</span>
-						))}
-						<span aria-hidden className="hidden h-4 w-px bg-paper/15 sm:block" />
-						<span className="-ml-2 flex items-center">
-							{socials.map(({ href, icon: Icon, label }) => (
-								<a
-									key={label}
-									href={href}
-									target={href.startsWith("http") ? "_blank" : undefined}
-									rel="noreferrer"
-									aria-label={label}
-									className="flex h-9 w-9 items-center justify-center rounded-full text-olive-mist hover:text-lime transition-colors"
-								>
-									<Icon className="h-[18px] w-[18px]" />
-								</a>
-							))}
-						</span>
-					</motion.div>
 				</div>
 
-				{/* Portrait, standing on the bottom edge */}
+				{/* Portrait, standing on the bottom edge: fills what's left on phones, 86% of the height on desktop */}
 				<motion.div
 					style={{ x: portraitX }}
 					initial={{ opacity: 0, y: 60 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 1.3, delay: 0.25, ease }}
-					className="pointer-events-none relative mt-auto flex justify-center lg:absolute lg:bottom-0 lg:right-[4%] lg:mt-0 lg:block"
+					className="pointer-events-none relative mt-6 flex min-h-0 flex-1 items-end justify-center lg:absolute lg:bottom-0 lg:right-[4%] lg:mt-0 lg:h-[86svh] lg:max-h-[900px] lg:flex-none"
 				>
 					<div
 						aria-hidden
@@ -205,8 +164,13 @@ export const Hero = () => {
 					/>
 					<img
 						src={swabahImg}
-						alt="Ahmed Swabah"
-						className="block h-[52svh] w-auto max-w-none select-none object-contain object-bottom lg:h-[86svh] lg:max-h-[900px]"
+						alt="Ahmed Swabah, Full Stack AI Engineer"
+						width={819}
+						height={1024}
+						{...{ fetchpriority: "high" }}
+						decoding="async"
+						draggable={false}
+						className="block h-full max-h-full w-auto max-w-full select-none object-contain object-bottom"
 					/>
 				</motion.div>
 			</div>

@@ -4,7 +4,6 @@ import { brochurePdf, contact, tiers } from "@/data/brochure";
 import { Contact } from "@/components/portfolio/Contact";
 import { Addons, CompareTable, FitList, Process, TierCards, TierDetail } from "@/components/portfolio/Packages";
 import { PillLink, SectionHead, ease } from "@/components/portfolio/primitives";
-import { usePageMeta } from "@/hooks/use-page-meta";
 
 const promises = [
 	{ icon: MessageCircle, title: "You work directly with the developer", text: "No middlemen, quick answers." },
@@ -13,10 +12,6 @@ const promises = [
 ];
 
 const PackagesPage = () => {
-	usePageMeta(
-		"Website Packages & Pricing — Ahmed Swabah",
-		"Five clear website packages for any business, from ₹8,000. Fixed prices, fast delivery and long-term support from a Full Stack AI Engineer.",
-	);
 
 	return (
 		<>

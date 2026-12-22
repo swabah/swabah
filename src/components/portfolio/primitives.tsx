@@ -104,7 +104,10 @@ export const SectionHead = ({
 	lead,
 	action,
 	className,
+	as: Heading = "h2",
 }: {
+	/** h1 when the section is the page's main heading. */
+	as?: "h1" | "h2";
 	tag: string;
 	title: string;
 	highlight?: string;
@@ -117,7 +120,7 @@ export const SectionHead = ({
 	<Reveal className={cn("mb-10 md:mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
 		<div className="max-w-2xl">
 			<Tag>{tag}</Tag>
-			<h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] tracking-tight">
+			<Heading className="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] tracking-tight">
 				{title}
 				{highlight && (
 					<>
@@ -126,7 +129,7 @@ export const SectionHead = ({
 					</>
 				)}
 				{end}
-			</h2>
+			</Heading>
 			{lead && <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">{lead}</p>}
 		</div>
 		{action && <div className="shrink-0">{action}</div>}

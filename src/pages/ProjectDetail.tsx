@@ -4,7 +4,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, Github, Light
 import { isAIProject, projects } from "@/data/projects";
 import { Contact } from "@/components/portfolio/Contact";
 import { PillLink, Reveal, Tag, ease } from "@/components/portfolio/primitives";
-import { usePageMeta } from "@/hooks/use-page-meta";
 import NotFound from "./NotFound";
 
 const splitFeature = (f: string) => {
@@ -17,10 +16,6 @@ const ProjectDetail = () => {
 	const index = projects.findIndex((p) => p.slug === slug);
 	const project = projects[index];
 
-	usePageMeta(
-		project ? `${project.name} case study — Ahmed Swabah` : "Project not found — Ahmed Swabah",
-		project?.tagline ?? project?.description,
-	);
 
 	if (!project || !project.caseStudy) return <NotFound />;
 

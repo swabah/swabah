@@ -113,6 +113,7 @@ export const Experience = ({ isPreview = false }: ExperienceProps) => {
 		<section id="experience" className="py-20 md:py-28">
 			<div className="container">
 				<SectionHead
+					as={isPreview ? "h2" : "h1"}
 					tag="Career path"
 					title="Where I've"
 					highlight="worked"

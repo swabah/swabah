@@ -12,6 +12,7 @@ export const Education = ({ isPreview = false }: EducationProps) => {
 		<section id="education" className="py-20 md:py-28">
 			<div className="container">
 				<SectionHead
+					as={isPreview ? "h2" : "h1"}
 					tag="Education"
 					title="Where I"
 					highlight="learned"

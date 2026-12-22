@@ -23,6 +23,7 @@ export const Projects = () => {
 		<section className="pt-28 pb-20 md:pt-32 md:pb-28">
 			<div className="container">
 				<SectionHead
+					as="h1"
 					tag="Work"
 					title="Everything I've"
 					highlight="built"

@@ -1,10 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { PillLink } from "@/components/portfolio/primitives";
-import { usePageMeta } from "@/hooks/use-page-meta";
 
 const NotFound = () => {
 	const { pathname } = useLocation();
-	usePageMeta("Page not found — Ahmed Swabah");
 
 	return (
 		<section className="pt-24 pb-20 md:pt-28">
