@@ -17,10 +17,11 @@ doc.pipe(stream);
 const contentWidth = 595.28 - 80; // 515.28 pt
 
 // Colors
-const PRIMARY = '#0f172a';       // Slate 900
-const MUTED = '#475569';         // Slate 600
-const ACCENT = '#1d4ed8';        // Blue 700
-const RULE_COLOR = '#cbd5e1';    // Slate 300
+// Brand palette (swabaaa.h design system)
+const PRIMARY = '#1F2610';       // Ink
+const MUTED = '#4C5535';         // Soft olive
+const ACCENT = '#5E7D17';        // Moss
+const RULE_COLOR = '#E1E6CF';    // Line
 
 function addSectionHeader(title) {
   doc.moveDown(0.28);
@@ -52,14 +53,14 @@ doc.font('Helvetica-Bold')
 doc.font('Helvetica')
    .fontSize(10.5)
    .fillColor(MUTED)
-   .text('Software & AI Engineer', 40, doc.y + 1.5);
+   .text('Full Stack AI Engineer', 40, doc.y + 1.5);
 
 // Contact row
 doc.moveDown(0.15);
 const contactY = doc.y;
 
 const contacts = [
-  { text: 'ahmedswabah.dev@email.com', url: 'mailto:ahmedswabah.dev@email.com' },
+  { text: 'ahmedswabah.dev@gmail.com', url: 'mailto:ahmedswabah.dev@gmail.com' },
   { text: ' • ', url: null },
   { text: 'swabah.vercel.app', url: 'https://swabah.vercel.app' },
   { text: ' • ', url: null },
@@ -90,7 +91,7 @@ doc.font('Helvetica')
    .fontSize(8.2)
    .fillColor(PRIMARY)
    .text(
-     'Self-taught Software & AI Engineer who turns ideas into working web and AI products. Learned by building and shipping across full-stack web apps, AI chatbots, automation, and multi-tenant SaaS platforms—including Haber AI, Greenroom, Meemloo, Mirqat Institute, Royal Jet Travels, and Orbli. Focused on solving real business problems by combining full-stack engineering with product thinking, marketing, and SEO at the intersection of Technology × AI × Product × Business.',
+     'Full Stack AI Engineer who designs, builds and ships production SaaS and AI products end to end. Shipped multi-tenant platforms (Haber AI, Greenroom, Meemloo), LLM and RAG features with Gemini, LangChain and pgvector (Orbli, FinSight AI, Naadi Loop), a face-recognition pipeline (Present AI) and client platforms (Mirqat Institute, Royal Jet Travels). Works across Next.js, React, TypeScript, Hono, tRPC and PostgreSQL, and pairs engineering with product thinking, SEO and long-term client support.',
      40,
      doc.y,
      { width: contentWidth, lineGap: 1.2, align: 'justify' }
@@ -185,11 +186,11 @@ addSectionHeader('TECHNICAL SKILLS');
 doc.moveDown(0.12);
 
 const skillsList = [
+  { label: 'AI & LLMs', items: 'Gemini API, LangChain, RAG Pipelines, pgvector & Vector Search, Structured JSON Extraction, Provenance Linking, Face-api.js, AWS Rekognition, Hugging Face, Ollama' },
   { label: 'Frontend', items: 'Next.js 16, React 19, TypeScript, Tailwind CSS v4, Astro 5, TanStack Router, shadcn/ui, Radix UI, Framer Motion, HTML5 Canvas' },
   { label: 'Backend & APIs', items: 'Node.js, Hono, tRPC v11, Express.js, Bun, REST APIs, Server Actions, Server-Sent Events (SSE)' },
   { label: 'Databases & Cache', items: 'PostgreSQL (Neon Serverless), Upstash Redis, Drizzle ORM, Prisma ORM, Supabase, MongoDB' },
   { label: 'Core Systems & Auth', items: 'Better Auth (2FA / Email OTP), Inngest (Async Job Queues), Razorpay, Resend, Cloudinary' },
-  { label: 'AI & Systems', items: 'Google Gemini API, Structured JSON Extraction, Provenance Engine, Face-api.js, AWS Rekognition' },
   { label: 'DevOps & Cloud', items: 'AWS (S3), Docker, Vercel CI/CD, Git, Vitest, Biome, Testcontainers, Render' },
   { label: 'Other', items: 'System Architecture, Multi-Tenant SaaS, DPDP Compliance, PWA, Agile Development, Clean Code' }
 ];
@@ -204,7 +205,7 @@ console.log(`Page 1 ended at Y: ${doc.y} (Max printable: 809)`);
 // ================= PAGE 2 =================
 doc.addPage();
 
-addSectionHeader('SELECTED PROJECTS & FEATURED SAAS');
+addSectionHeader('SELECTED PROJECTS: SAAS & AI PRODUCTS');
 
 function renderProject(name, category, badgeText, tagline, bullets, tech, githubUrl, liveUrl, isHighlighted = false) {
   doc.moveDown(0.24);
@@ -422,7 +423,7 @@ doc.font('Helvetica').fontSize(8.2).fillColor(PRIMARY).text('English  •  Arabi
 
 // FOOTER CALLOUT
 doc.moveDown(0.5);
-const footerText = 'Open to full-time engineering roles, product innovation & ambitious SaaS builds  •  ahmedswabah.dev@email.com';
+const footerText = 'Open to Full Stack AI Engineer roles, AI product builds and freelance projects  •  ahmedswabah.dev@gmail.com';
 doc.font('Helvetica-Oblique').fontSize(7.8).fillColor(MUTED).text(footerText, 40, doc.y, { align: 'center', width: contentWidth });
 
 console.log(`Page 2 ended at Y: ${doc.y} (Max printable: 809)`);

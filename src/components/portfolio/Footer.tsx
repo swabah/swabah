@@ -1,133 +1,82 @@
-import { useEffect } from "react";
-import { Github, Linkedin, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-
-const links = [
-	{ href: "/#about", label: "About" },
-	{ href: "/#skills", label: "Skills" },
-	{ href: "/experience", label: "Experience" },
-	{ href: "/education", label: "Education" },
-	{ href: "/projects", label: "Projects" },
-	{ href: "/#contact", label: "Contact" },
-];
-
-const socialLinks = [
-	{ href: "https://github.com/swabah", icon: Github, label: "GitHub" },
-	{
-		href: "https://www.linkedin.com/in/sw-abah/",
-		icon: Linkedin,
-		label: "LinkedIn",
-	},
-	{ href: "https://x.com/swabah", label: "X" }, // Added X as seen in image
-	{ href: "https://instagram.com/swabah", label: "Instagram" }, // Added Instagram as seen in image
-	{ href: "mailto:ahmedswabah.dev@gmail.com", icon: Mail, label: "Email" },
-];
+import { brochurePdf } from "@/data/brochure";
+import { profile, socials } from "@/data/profile";
+import { navLinks } from "./Navbar";
 
 export const Footer = () => (
-	<footer className="pt-24 pb-12 mt-20 border-t border-border/30 bg-background relative overflow-hidden flex flex-col items-center">
-		{/* Giant Text - Positioned Absolutely Behind Everything */}
-		<div className="absolute top-3/4 md:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] pointer-events-none select-none overflow-hidden flex items-center justify-center -z-0">
-			<motion.h2
-				initial={{ opacity: 0, scale: 0.8 }}
-				whileInView={{ opacity: 1, scale: 1 }}
-				viewport={{ once: true }}
-				transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-				className="text-[60vw] md:text-[30vw] font-black leading-none tracking-tighter text-foreground/[0.03] uppercase whitespace-nowrap"
-			>
-				swabah<span className="text-blue-500/10">.</span>
-			</motion.h2>
-		</div>
+	<footer className="theme-dark relative overflow-hidden border-t border-border bg-background text-foreground">
+		<div className="container relative pt-16 pb-10">
+			<div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+				<div>
+					<Link to="/" className="font-script text-4xl text-lime">
+						swabaaa.h
+					</Link>
+					<p className="mt-4 max-w-xs text-sm text-muted-foreground leading-relaxed">
+						{profile.role} from {profile.location}. {profile.tagline}
+					</p>
+				</div>
 
-		<div className="container relative z-10 w-full">
-			{/* Top Section: Links Grid */}
-			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
-				<div className="space-y-6">
-					<h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-						Navigation
-					</h4>
-					<ul className="flex flex-col gap-4">
-						{links.map((l) => (
+				<nav aria-label="Footer">
+					<h4 className="text-sm font-semibold text-primary">Explore</h4>
+					<ul className="mt-5 grid gap-3">
+						{navLinks.map((l) => (
 							<li key={l.href}>
-								<Link
-									to={l.href}
-									className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-								>
+								<Link to={l.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
 									{l.label}
 								</Link>
 							</li>
 						))}
 					</ul>
-				</div>
-				<div className="space-y-6">
-					<h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-						Social
-					</h4>
-					<ul className="flex flex-col gap-4">
-						{socialLinks.map((l) => (
-							<li key={l.label}>
+				</nav>
+
+				<div>
+					<h4 className="text-sm font-semibold text-primary">Social</h4>
+					<ul className="mt-5 grid gap-3">
+						{socials.map((s) => (
+							<li key={s.label}>
 								<a
-									href={l.href}
-									target="_blank"
+									href={s.href}
+									target={s.href.startsWith("http") ? "_blank" : undefined}
 									rel="noreferrer"
-									className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+									className="text-sm text-muted-foreground hover:text-foreground transition-colors"
 								>
-									{l.label}
+									{s.label}
 								</a>
 							</li>
 						))}
 					</ul>
 				</div>
-				<div className="sm:col-span-2 lg:flex lg:flex-col lg:justify-between lg:items-end lg:text-right space-y-4">
-					<div className="space-y-2">
-						<p className="text-sm text-muted-foreground">
-							Based in Kozhikode, Kerala
-						</p>
-						<p className="text-sm text-muted-foreground italic font-serif">
-							Working remotely worldwide.
-						</p>
-					</div>
-					<div className="pt-4 border-t border-border/10 lg:border-none">
-						<a
-							href="mailto:ahmedswabah.dev@gmail.com"
-							className="text-lg md:text-2xl font-bold hover:text-primary transition-colors underline decoration-primary/30 underline-offset-8"
-						>
-							Get in touch
-						</a>
-					</div>
+
+				<div>
+					<h4 className="text-sm font-semibold text-primary">Downloads</h4>
+					<ul className="mt-5 grid gap-3">
+						<li>
+							<a href={profile.resume} download className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+								Resume (PDF)
+							</a>
+						</li>
+						<li>
+							<a href={brochurePdf} download className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+								Website packages brochure (PDF)
+							</a>
+						</li>
+					</ul>
 				</div>
 			</div>
 
-			{/* Bottom Section: Copyright & Built Info */}
-			<div className="pt-20 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-8 border-t border-border/20 w-full text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-				<div className="text-center md:text-left">
-					© {new Date().getFullYear()} Ahmed Swabah.
-				</div>
-				<div className="flex flex-col md:flex-row items-center gap-6">
-					<span className="text-center md:text-left">
-						Designed & Built by hand
-					</span>
-					<div className="flex items-center gap-4">
-						{socialLinks
-							.filter((s) => s.icon)
-							.map(({ href, icon: Icon, label }) => (
-								<a
-									key={label}
-									href={href}
-									target="_blank"
-									rel="noreferrer"
-									className="hover:text-primary transition-colors p-2 rounded-full bg-secondary/50 border border-border/50"
-								>
-									<Icon className="h-4 w-4" />
-								</a>
-							))}
-					</div>
-				</div>
+			<p
+				aria-hidden
+				className="pointer-events-none select-none mt-12 font-script text-[22vw] lg:text-[16rem] leading-[0.8] text-foreground/[0.05] whitespace-nowrap"
+			>
+				swabaaa.h
+			</p>
+
+			<div className="mt-6 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+				<span>
+					© {new Date().getFullYear()} {profile.name} · {profile.role} · {profile.website}
+				</span>
+				<span>Designed and built by hand in {profile.location}</span>
 			</div>
 		</div>
-
-		{/* Decorative Background Elements */}
-		<div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-		<div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
 	</footer>
 );

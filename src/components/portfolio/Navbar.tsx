@@ -1,140 +1,136 @@
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import { profile } from "@/data/profile";
 
-const links = [
+export const navLinks = [
 	{ href: "/#about", label: "About" },
-	{ href: "/#skills", label: "Skills" },
+	{ href: "/#services", label: "Services" },
+	{ href: "/projects", label: "Work" },
+	{ href: "/packages", label: "Packages" },
 	{ href: "/experience", label: "Experience" },
 	{ href: "/education", label: "Education" },
-	{ href: "/projects", label: "Projects" },
-	{ href: "/#contact", label: "Contact" },
 ];
 
 export const Navbar = () => {
 	const [scrolled, setScrolled] = useState(false);
-	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+	const [open, setOpen] = useState(false);
+	const { pathname, hash } = useLocation();
 
 	useEffect(() => {
-		const onScroll = () => setScrolled(window.scrollY > 20);
-		window.addEventListener("scroll", onScroll);
+		const onScroll = () => setScrolled(window.scrollY > 12);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
 	}, []);
 
-	// Prevent scrolling when mobile menu is open
+	useEffect(() => setOpen(false), [pathname, hash]);
+
 	useEffect(() => {
-		if (isMobileMenuOpen) {
-			document.body.style.overflow = "hidden";
-		} else {
-			document.body.style.overflow = "unset";
-		}
+		document.body.style.overflow = open ? "hidden" : "";
 		return () => {
-			document.body.style.overflow = "unset";
+			document.body.style.overflow = "";
 		};
-	}, [isMobileMenuOpen]);
+	}, [open]);
+
+	const isActive = (href: string) =>
+		href.startsWith("/#") ? pathname === "/" && hash === href.slice(1) : pathname.startsWith(href);
 
 	return (
-		<header
-			className={cn(
-				"fixed top-0 inset-x-0 z-50 transition-all duration-300",
-				scrolled || isMobileMenuOpen
-					? "bg-background/80 backdrop-blur-xl border-b border-border/50"
-					: "bg-transparent",
-			)}
-		>
-			<nav className="container flex items-center justify-between h-16">
-				<Link
-					to="/"
-					className="font-mono text-sm font-semibold tracking-tight z-50 relative"
-				>
-					<span className="text-primary">{"</"}</span>swabah
-					<span className="text-primary">{">"}</span>
+		<header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
+			<nav
+				className={cn(
+					"mx-auto flex h-14 max-w-[1280px] items-center justify-between rounded-full pl-5 pr-2 transition-all duration-300",
+					scrolled || open
+						? "bg-card/85 backdrop-blur-xl border border-border shadow-card"
+						: "bg-transparent border border-transparent",
+				)}
+			>
+				<Link to="/" className="font-script text-2xl leading-none text-ink" aria-label={`${profile.name}, home`}>
+					swabaaa.h
 				</Link>
-				<ul className="hidden md:flex items-center gap-8">
-					{links.map((l) => (
+
+				<ul className="hidden lg:flex items-center gap-1">
+					{navLinks.map((l) => (
 						<li key={l.href}>
 							<Link
 								to={l.href}
-								className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+								className={cn(
+									"rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+									isActive(l.href)
+										? "bg-lime-pale text-ink"
+										: "text-olive-soft hover:text-ink hover:bg-ink/5",
+								)}
 							>
 								{l.label}
 							</Link>
 						</li>
 					))}
 				</ul>
-				<div className="flex items-center gap-2 z-50 relative">
+
+				<div className="flex items-center gap-1.5">
 					<a
-						href="/Ahmed-Swabah-Resume.pdf"
+						href={profile.resume}
 						download
-						className="hidden md:inline-flex text-sm font-medium px-4 py-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-all"
+						className="hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-semibold text-olive-soft hover:text-ink hover:bg-ink/5 transition-colors"
 					>
 						Resume
 					</a>
 					<Link
 						to="/#contact"
-						className="inline-flex text-xs sm:text-sm font-medium px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-border hover:border-primary/50 hover:bg-primary/10 transition-all"
+						className="inline-flex rounded-full bg-olive px-4 py-2.5 text-sm font-semibold text-lime hover:bg-olive/90 transition-colors"
 					>
 						Let's talk
 					</Link>
-
 					<button
 						type="button"
-						onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-						className="md:hidden p-2 -mr-2 text-foreground/80 hover:text-foreground transition-colors"
-						aria-label="Toggle mobile menu"
+						onClick={() => setOpen((v) => !v)}
+						className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/5"
+						aria-label={open ? "Close menu" : "Open menu"}
+						aria-expanded={open}
 					>
-						{isMobileMenuOpen ? (
-							<X className="h-6 w-6" />
-						) : (
-							<Menu className="h-6 w-6" />
-						)}
+						{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
 					</button>
 				</div>
 			</nav>
 
-			{/* Mobile Menu Dropdown */}
 			<AnimatePresence>
-				{isMobileMenuOpen && (
+				{open && (
 					<motion.div
-						initial={{ opacity: 0, height: 0 }}
-						animate={{ opacity: 1, height: "100vh" }}
-						exit={{ opacity: 0, height: 0 }}
-						transition={{ duration: 0.3, ease: "easeInOut" }}
-						className="fixed inset-x-0 top-16 bg-background/95 backdrop-blur-xl border-b border-border/50 md:hidden overflow-y-auto"
+						initial={{ opacity: 0, y: -8 }}
+						animate={{ opacity: 1, y: 0 }}
+						exit={{ opacity: 0, y: -8 }}
+						transition={{ duration: 0.25 }}
+						className="lg:hidden mx-auto mt-2 max-w-[1280px] rounded-card border border-border bg-card p-3 shadow-card"
 					>
-						<div className="container py-8 flex flex-col gap-8 h-full">
-							<ul className="flex flex-col gap-6">
-								{links.map((l) => (
-									<li key={l.href}>
-										<Link
-											to={l.href}
-											onClick={() => setIsMobileMenuOpen(false)}
-											className="text-2xl font-semibold text-foreground/80 hover:text-primary transition-colors block"
-										>
-											{l.label}
-										</Link>
-									</li>
-								))}
-							</ul>
-							<div className="flex flex-col gap-4 mt-auto pb-24">
-								<a
-									href="/Ahmed-Swabah-Resume.pdf"
-									download
-									onClick={() => setIsMobileMenuOpen(false)}
-									className="text-center text-base font-semibold px-6 py-4 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-all"
-								>
-									Download Resume
-								</a>
-								<Link
-									to="/#contact"
-									onClick={() => setIsMobileMenuOpen(false)}
-									className="text-center text-base font-semibold px-6 py-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
-								>
-									Let's talk
-								</Link>
-							</div>
+						<ul className="grid">
+							{navLinks.map((l) => (
+								<li key={l.href}>
+									<Link
+										to={l.href}
+										className="block rounded-2xl px-4 py-3 text-lg font-semibold text-ink hover:bg-lime-pale transition-colors"
+									>
+										{l.label}
+									</Link>
+								</li>
+							))}
+						</ul>
+						<div className="mt-2 grid grid-cols-2 gap-2">
+							<a
+								href={profile.resume}
+								download
+								className="rounded-full bg-lime-pale px-4 py-3 text-center text-sm font-semibold text-ink"
+							>
+								Resume
+							</a>
+							<Link
+								to="/#contact"
+								className="rounded-full bg-olive px-4 py-3 text-center text-sm font-semibold text-lime"
+							>
+								Let's talk
+							</Link>
 						</div>
 					</motion.div>
 				)}

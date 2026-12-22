@@ -1,6 +1,8 @@
 export type Project = {
   slug: string;
   name: string;
+  /** One-line summary for cards. */
+  tagline?: string;
   description: string;
   tech: string[];
   github?: string;
@@ -30,6 +32,7 @@ export const projects: Project[] = [
   {
     slug: "haber-ai",
     name: "Haber AI",
+    tagline: "Clinic operations platform for pediatric therapy centres",
     description: "A multi-tenant pediatric clinic operations platform orchestrating child intake, guardian consent, clinical assessments, treatment plans, and therapy-game telemetry.",
     tech: ["React 19", "Hono", "tRPC v11", "Prisma", "PostgreSQL", "TanStack Router", "Zustand", "Tailwind CSS", "Docker"],
     live: "http://app.haberspecialisto.com/",
@@ -75,6 +78,7 @@ export const projects: Project[] = [
   {
     slug: "greenroom",
     name: "Greenroom",
+    tagline: "Festival SaaS for ticketing, scheduling and payments",
     description: "An end-to-end B2B2C SaaS platform that serves as a centralized operating system for festival organizers to manage ticketing, complex scheduling, team coordination, and payments.",
     tech: ["Next.js 16", "React 19", "PostgreSQL", "Upstash Redis", "Drizzle ORM", "Better Auth", "Razorpay", "Inngest", "Tailwind v4"],
     live: "https://greenroomfestivals.in",
@@ -122,6 +126,7 @@ export const projects: Project[] = [
   {
     slug: "meemloo",
     name: "Meemloo",
+    tagline: "Academy management for Quran academies and tuition centres",
     description: "From roll call to progress reports, your academy in one place. A multi-tenant academic operations platform for Quran academies and tuition centres—managing people, programme offerings, admissions, teaching groups, classes, attendance, and individual learning evidence.",
     tech: ["React 19", "Hono", "tRPC", "Prisma", "PostgreSQL", "HeroUI v3", "Tailwind v4", "TanStack Router", "Zustand", "Electron"],
     live: "https://meemloo.vercel.app/",
@@ -161,6 +166,7 @@ export const projects: Project[] = [
   {
     slug: "mirqat-institute",
     name: "Mirqat Institute",
+    tagline: "Bilingual website and enrolment for an online Qur’an academy",
     description: "A high-performance, bilingual marketing and student enrolment platform for an online Qur'an academy—built with Astro, Motion, and zero-JS client architecture.",
     tech: ["Astro", "TypeScript", "Motion", "Tailwind CSS", "Markdown", "Vercel", "SEO / Schema.org"],
     live: "https://mirqatinstitute.vercel.app",
@@ -204,6 +210,7 @@ export const projects: Project[] = [
   {
     slug: "royal-jet-travels",
     name: "Royal Jet Travels",
+    tagline: "Travel agency platform with package management and PWA",
     description: "Client travel agency platform engineered for Royal Jet Travels with package management, PWA support, and a Cloudinary media pipeline.",
     tech: ["Next.js 16", "React 19", "Supabase", "Tailwind v4", "PWA"],
     live: "https://royaljet-travels.vercel.app",
@@ -250,6 +257,7 @@ export const projects: Project[] = [
   {
     slug: "orbli",
     name: "Orbli",
+    tagline: "Personal AI memory app with a zoomable bubble world",
     description: "A personal AI memory app that captures anything in under 3 seconds, organizes your digital life, clothes, books, links, and goals automatically, and visualizes it as a zoomable bubble world.",
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM", "pgvector", "Gemini API", "d3-force", "Inngest", "Better Auth", "Tailwind CSS"],
     live: "https://orbli.vercel.app/",
@@ -289,6 +297,7 @@ export const projects: Project[] = [
   {
     slug: "finsight-ai",
     name: "FinSight AI",
+    tagline: "RAG finance manager you can chat with about your money",
     description: "A RAG-driven personal finance manager combining a modern web dashboard with Retrieval-Augmented Generation so you can converse with your financial data, auto-categorize transactions, and generate live visual analytics.",
     tech: ["React", "Node.js", "Express.js", "Bun", "MongoDB Atlas", "LangChain", "Gemini 2.5 Pro", "Tailwind CSS", "Chart.js"],
     github: "https://github.com/swabah/FINSIGHT-AI",
@@ -366,6 +375,7 @@ export const projects: Project[] = [
   {
     slug: "naadiloop",
     name: "Naadi Loop",
+    tagline: "AI care follow-up engine that turns prescriptions into journeys",
     description: "Built during an intensive hackathon, Naadi Loop is a provider-verified care follow-up engine converting medical instructions into trackable care journeys—preventing patients from getting lost between prescription and recovery.",
     tech: ["React 19", "Hono", "tRPC", "Drizzle ORM", "Neon Postgres", "TanStack Router", "Gemini AI", "Tailwind v4", "TypeScript"],
     github: "https://github.com/swabah/naadiloop",
@@ -412,6 +422,7 @@ export const projects: Project[] = [
   {
     slug: "present-ai",
     name: "Present AI",
+    tagline: "Face-recognition photo delivery for event guests",
     description: "AI-powered event asset management & discovery — distributes photos to guests via Face Recognition.",
     tech: ["Next.js", "TypeScript", "AI", "Face Recognition"],
     github: "https://github.com/swabah/presentai",
@@ -1246,3 +1257,8 @@ export const projects: Project[] = [
     }
   },
 ];
+
+const AI_PATTERN = /\b(AI|Gemini|LangChain|pgvector|RAG|Face|Rekognition|Hugging ?Face|Ollama|LLM)\b/i;
+
+/** True when a project ships AI features (by name or stack). */
+export const isAIProject = (p: Project) => AI_PATTERN.test(p.name) || p.tech.some((t) => AI_PATTERN.test(t));

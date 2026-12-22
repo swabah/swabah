@@ -1,395 +1,277 @@
-import { useParams, Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import {
-	Github,
-	ExternalLink,
-	ArrowLeft,
-	Clock,
-	User,
-	CheckCircle2,
-	Wrench,
-	Lightbulb,
-	Target,
-	Zap,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { projects } from "@/data/projects";
-import { useEffect } from "react";
-import { AnimatedText } from "@/components/portfolio/AnimatedText";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, Clock, Github, Lightbulb, Sparkles, User, Zap } from "lucide-react";
+import { isAIProject, projects } from "@/data/projects";
+import { Contact } from "@/components/portfolio/Contact";
+import { PillLink, Reveal, Tag, ease } from "@/components/portfolio/primitives";
+import { usePageMeta } from "@/hooks/use-page-meta";
+import NotFound from "./NotFound";
+
+const splitFeature = (f: string) => {
+	const i = f.indexOf(": ");
+	return i > 0 && i < 70 ? { title: f.slice(0, i), text: f.slice(i + 2) } : { title: null, text: f };
+};
 
 const ProjectDetail = () => {
 	const { slug } = useParams<{ slug: string }>();
-	const project = projects.find((p) => p.slug === slug);
+	const index = projects.findIndex((p) => p.slug === slug);
+	const project = projects[index];
 
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
-	if (!project || !project.caseStudy) {
-		return (
-			<div className="container pt-32 pb-16">
-				<div className="text-center">
-					<h1 className="text-4xl font-bold mb-4">Project not found</h1>
-					<Link to="/projects">
-						<Button variant="outline">Back to Projects</Button>
-					</Link>
-				</div>
-			</div>
-		);
-	}
-
-	const cs = project.caseStudy;
-	const {
-		overview,
-		problem,
-		solution,
-		challenges,
-		techStack,
-		features,
-		results,
-		timeline,
-		role,
-	} = cs;
-
-	// Render Tech Pills
-	const renderTechPills = (techs: string[]) => (
-		<div className="flex flex-wrap gap-2">
-			{techs.map((t) => (
-				<span
-					key={t}
-					className="text-xs font-mono px-2.5 py-1 rounded-md bg-secondary border border-border text-foreground/80"
-				>
-					{t}
-				</span>
-			))}
-		</div>
+	usePageMeta(
+		project ? `${project.name} case study — Ahmed Swabah` : "Project not found — Ahmed Swabah",
+		project?.tagline ?? project?.description,
 	);
 
-	return (
-		<div className="selection:bg-primary/30">
-			{/* Hero Section */}
-			<section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden border-b border-border/50 bg-background/50">
-				{/* Cross lines pattern highlight */}
-				<div
-					className="absolute inset-0 pointer-events-none z-0 opacity-20"
-					style={{
-						backgroundImage:
-							"url(\"data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0L40 40M40 0L0 40' stroke='%238b5cf6' stroke-width='0.5' fill='none' opacity='0.3'/%3E%3C/svg%3E\")",
-						maskImage:
-							"linear-gradient(to bottom, black 40%, transparent 100%)",
-						WebkitMaskImage:
-							"linear-gradient(to bottom, black 40%, transparent 100%)",
-					}}
-				/>
+	if (!project || !project.caseStudy) return <NotFound />;
 
-				<div className="container relative z-10">
+	const cs = project.caseStudy;
+	const ai = isAIProject(project);
+	const next = projects[(index + 1) % projects.length];
+	const prev = projects[(index - 1 + projects.length) % projects.length];
+	const stackGroups = [
+		{ label: "Frontend", items: cs.techStack.frontend },
+		{ label: "Backend", items: cs.techStack.backend },
+		{ label: "AI", items: cs.techStack.ai ?? [] },
+		{ label: "Tools", items: cs.techStack.tools },
+	].filter((g) => g.items.length > 0);
+
+	return (
+		<>
+			{/* Hero */}
+			<section className="pt-20 pb-10 md:pt-24 md:pb-14">
+				<div className="container">
 					<Link
 						to="/projects"
-						className="inline-flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary mb-10 transition-colors"
+						className="group mb-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold text-olive-soft hover:bg-ink/5 hover:text-ink"
 					>
-						<ArrowLeft className="h-4 w-4" /> All Projects
+						<ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+						All projects
 					</Link>
 
-					<div className="max-w-4xl">
+					<div className="grid gap-4 md:gap-6 lg:grid-cols-[1.5fr_1fr]">
 						<motion.div
-							initial={{ opacity: 0, y: 20 }}
+							initial={{ opacity: 0, y: 24 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-							className="flex flex-wrap gap-3 mb-6"
+							transition={{ duration: 0.9, ease }}
+							className="rounded-card md:rounded-panel bg-lime p-8 sm:p-12 text-ink"
 						>
-							{project.featured && (
-								<span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary">
-									Featured
-								</span>
-							)}
-							<span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-background/50 border border-border backdrop-blur-sm text-foreground">
-								Case Study
-							</span>
+							<div className="flex flex-wrap gap-2">
+								<Tag className="bg-card">Case study</Tag>
+								{project.featured && <Tag className="bg-olive text-lime">Featured</Tag>}
+								{ai && (
+									<Tag className="bg-card gap-1">
+										<Sparkles className="h-3 w-3" /> AI
+									</Tag>
+								)}
+							</div>
+							<h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02] tracking-tight">{project.name}</h1>
+							{project.tagline && <p className="mt-4 text-xl font-semibold text-moss">{project.tagline}</p>}
+							<p className="mt-4 max-w-2xl text-base md:text-lg text-olive-soft leading-relaxed">{project.description}</p>
+							<div className="mt-8 flex flex-wrap gap-3">
+								{project.live && (
+									<PillLink to={project.live} variant="primary" arrow>
+										Visit live site
+									</PillLink>
+								)}
+								{project.github && (
+									<PillLink to={project.github} variant="light">
+										<Github className="h-4 w-4" />
+										Source code
+									</PillLink>
+								)}
+							</div>
 						</motion.div>
 
-						<AnimatedText
-							text={project.name}
-							className="block text-5xl md:text-7xl font-bold tracking-tight mb-8 drop-shadow-xl"
-							delay={0.1}
-						/>
-
-						<motion.p
-							initial={{ opacity: 0, y: 20 }}
+						<motion.aside
+							initial={{ opacity: 0, y: 24 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-							className="text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed max-w-3xl"
+							transition={{ duration: 0.9, delay: 0.12, ease }}
+							className="relative overflow-hidden rounded-card md:rounded-panel bg-olive p-8 sm:p-10 text-paper"
 						>
-							{project.description}
-						</motion.p>
-
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-							className="flex flex-wrap gap-4"
-						>
-							{project.live && (
-								<a
-									href={project.live}
-									target="_blank"
-									rel="noreferrer"
-									className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all font-semibold shadow-lg shadow-primary/20 hover:shadow-primary/40"
-								>
-									<ExternalLink className="h-5 w-5" /> Visit Live Project
-								</a>
-							)}
-							{project.github && (
-								<a
-									href={project.github}
-									target="_blank"
-									rel="noreferrer"
-									className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border bg-background/50 backdrop-blur-sm hover:border-primary/50 hover:bg-primary/10 transition-all font-semibold"
-								>
-									<Github className="h-5 w-5" /> Source Code
-								</a>
-							)}
-						</motion.div>
+							<div className="absolute -right-20 -top-10 h-[140%] w-1/2 rotate-[24deg] bg-moss/30" />
+							<dl className="relative grid gap-6">
+								<div>
+									<dt className="flex items-center gap-2 text-xs font-semibold text-olive-mist">
+										<User className="h-4 w-4" /> Role
+									</dt>
+									<dd className="mt-1 text-lg font-bold">{cs.role}</dd>
+								</div>
+								<div>
+									<dt className="flex items-center gap-2 text-xs font-semibold text-olive-mist">
+										<Clock className="h-4 w-4" /> Timeline
+									</dt>
+									<dd className="mt-1 text-lg font-bold">{cs.timeline}</dd>
+								</div>
+								<div>
+									<dt className="text-xs font-semibold text-olive-mist">Stack</dt>
+									<dd className="mt-2 flex flex-wrap gap-1.5">
+										{project.tech.map((t) => (
+											<span key={t} className="rounded-full bg-paper/10 px-2.5 py-1 text-xs font-semibold text-lime">
+												{t}
+											</span>
+										))}
+									</dd>
+								</div>
+							</dl>
+						</motion.aside>
 					</div>
 				</div>
 			</section>
 
-			{/* Bento Meta Grid */}
-			<section className="py-12 border-b border-border/30 bg-muted/5 relative z-20">
+			{/* Overview */}
+			<section className="py-12 md:py-16">
+				<div className="container grid gap-8 lg:grid-cols-[240px_1fr]">
+					<Reveal>
+						<Tag>Overview</Tag>
+					</Reveal>
+					<Reveal delay={0.05}>
+						<p className="text-xl md:text-2xl font-medium leading-relaxed text-foreground">{cs.overview}</p>
+					</Reveal>
+				</div>
+			</section>
+
+			{/* Problem / Solution */}
+			<section className="py-8 md:py-12">
+				<div className="container grid gap-4 md:grid-cols-2">
+					<Reveal>
+						<div className="h-full rounded-card border border-border bg-card p-7 md:p-10">
+							<span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink/5">
+								<Lightbulb className="h-5 w-5" />
+							</span>
+							<h2 className="mt-5 text-2xl font-bold">The problem</h2>
+							<p className="mt-3 text-muted-foreground leading-relaxed">{cs.problem}</p>
+						</div>
+					</Reveal>
+					<Reveal delay={0.08}>
+						<div className="h-full rounded-card bg-olive p-7 md:p-10 text-paper">
+							<span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-lime text-ink">
+								<Zap className="h-5 w-5" />
+							</span>
+							<h2 className="mt-5 text-2xl font-bold">
+								The <span className="text-lime">solution</span>
+							</h2>
+							<p className="mt-3 text-olive-mist leading-relaxed">{cs.solution}</p>
+						</div>
+					</Reveal>
+				</div>
+			</section>
+
+			{/* Features */}
+			<section className="py-12 md:py-20">
 				<div className="container">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, margin: "-100px" }}
-						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-						className="grid lg:grid-cols-3 gap-6"
-					>
-						<div className="lg:col-span-2 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md p-8 md:p-10 hover:border-border transition-colors">
-							<div className="flex items-center gap-3 mb-6">
-								<Wrench className="h-5 w-5 text-primary" />
-								<h3 className="text-xl font-bold">Tech Stack</h3>
-							</div>
-							<div className="grid sm:grid-cols-2 gap-8">
-								{techStack.frontend.length > 0 && (
-									<div>
-										<div className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-mono">
-											Frontend
-										</div>
-										{renderTechPills(techStack.frontend)}
+					<Reveal className="mb-8">
+						<Tag>Features</Tag>
+						<h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight">
+							What it <span className="text-highlight">does</span>.
+						</h2>
+					</Reveal>
+					<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+						{cs.features.map((f, i) => {
+							const { title, text } = splitFeature(f);
+							return (
+								<Reveal key={f} delay={(i % 3) * 0.06}>
+									<div className="h-full rounded-card border border-border bg-card p-6">
+										<CheckCircle2 className="h-5 w-5 text-moss" />
+										{title && <h3 className="mt-4 font-bold">{title}</h3>}
+										<p className="mt-2 text-sm text-muted-foreground leading-relaxed">{text}</p>
 									</div>
-								)}
-								{techStack.backend.length > 0 && (
-									<div>
-										<div className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-mono">
-											Backend
-										</div>
-										{renderTechPills(techStack.backend)}
-									</div>
-								)}
-								{techStack.ai && techStack.ai.length > 0 && (
-									<div>
-										<div className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-mono">
-											AI / ML
-										</div>
-										{renderTechPills(techStack.ai)}
-									</div>
-								)}
-								{techStack.tools.length > 0 && (
-									<div>
-										<div className="text-xs uppercase tracking-widest text-muted-foreground mb-3 font-mono">
-											Tools
-										</div>
-										{renderTechPills(techStack.tools)}
-									</div>
-								)}
-							</div>
-						</div>
-
-						<div className="flex flex-col gap-6">
-							<div className="flex-1 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md p-8 hover:border-border transition-colors flex flex-col justify-center">
-								<div className="flex items-center gap-3 mb-2 text-muted-foreground">
-									<User className="h-4 w-4" />
-									<span className="text-xs uppercase tracking-widest font-mono">
-										Role
-									</span>
-								</div>
-								<div className="text-lg font-semibold">{role}</div>
-							</div>
-							<div className="flex-1 rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md p-8 hover:border-border transition-colors flex flex-col justify-center">
-								<div className="flex items-center gap-3 mb-2 text-muted-foreground">
-									<Clock className="h-4 w-4" />
-									<span className="text-xs uppercase tracking-widest font-mono">
-										Timeline
-									</span>
-								</div>
-								<div className="text-lg font-semibold">{timeline}</div>
-							</div>
-						</div>
-					</motion.div>
+								</Reveal>
+							);
+						})}
+					</div>
 				</div>
 			</section>
 
-			{/* Main Narrative */}
-			<article className="py-20 md:py-32">
-				<div className="container max-w-7xl">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, margin: "-100px" }}
-						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-						className="prose prose-invert prose-lg md:prose-xl max-w-none"
-					>
-						{/* Overview */}
-						<div className="mb-20">
-							<div className="flex items-center gap-4 mb-6">
-								<div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20">
-									<Target className="h-6 w-6 text-primary" />
-								</div>
-								<AnimatedText
-									text="The Vision"
-									className="block text-3xl md:text-4xl font-bold m-0"
-								/>
-							</div>
-							<p className="text-muted-foreground leading-relaxed">
-								{overview}
-							</p>
+			{/* Challenges + Stack */}
+			<section className="py-12 md:py-20">
+				<div className="container grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+					<Reveal>
+						<div className="h-full rounded-card border border-border bg-card p-7 md:p-10">
+							<Tag>Engineering challenges</Tag>
+							<ol className="mt-6 grid gap-5">
+								{cs.challenges.map((c, i) => (
+									<li key={c} className="flex gap-4">
+										<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lime text-sm font-extrabold text-ink">
+											{i + 1}
+										</span>
+										<p className="pt-1 text-[15px] leading-relaxed text-foreground/85">{c}</p>
+									</li>
+								))}
+							</ol>
 						</div>
-
-						{/* Problem & Solution Grid */}
-						<div className="grid md:grid-cols-2 gap-10 mb-20">
-							<div className="rounded-3xl bg-destructive/5 border border-destructive/10 p-8">
-								<div className="flex items-center gap-3 mb-4">
-									<Lightbulb className="h-6 w-6 text-destructive" />
-									<AnimatedText text="Problem" className="block text-2xl font-bold m-0" />
-								</div>
-								<p className="text-base text-muted-foreground m-0">{problem}</p>
-							</div>
-
-							<div className="rounded-3xl bg-primary/5 border border-primary/10 p-8">
-								<div className="flex items-center gap-3 mb-4">
-									<Zap className="h-6 w-6 text-primary" />
-									<AnimatedText text="Solution" className="block text-2xl font-bold m-0" />
-								</div>
-								<p className="text-base text-muted-foreground m-0">
-									{solution}
-								</p>
+					</Reveal>
+					<Reveal delay={0.08}>
+						<div className="h-full rounded-card bg-lime p-7 md:p-10 text-ink">
+							<Tag className="bg-card">Tech stack</Tag>
+							<div className="mt-6 grid gap-6">
+								{stackGroups.map((g) => (
+									<div key={g.label}>
+										<h3 className="text-sm font-bold">{g.label}</h3>
+										<div className="mt-2 flex flex-wrap gap-1.5">
+											{g.items.map((t) => (
+												<span key={t} className="rounded-full bg-card px-2.5 py-1 text-xs font-semibold">
+													{t}
+												</span>
+											))}
+										</div>
+									</div>
+								))}
 							</div>
 						</div>
-					</motion.div>
+					</Reveal>
+				</div>
+			</section>
 
-					{/* Features as Cards */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, margin: "-100px" }}
-						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-						className="mb-24"
-					>
-						<AnimatedText
-							text="Key Architecture & Features"
-							className="block text-3xl md:text-4xl font-bold mb-8"
-						/>
-						<div className="grid sm:grid-cols-2 gap-4">
-							{features.map((feature, i) => (
-								<motion.div
-									initial={{ opacity: 0, y: 10 }}
-									whileInView={{ opacity: 1, y: 0 }}
-									viewport={{ once: true }}
-									transition={{ delay: i * 0.1 }}
-									key={`feature-${i}`}
-									className="p-6 rounded-2xl border border-border/50 bg-card/20 hover:bg-card/40 transition-colors flex gap-4"
-								>
-									<CheckCircle2 className="h-6 w-6 text-primary flex-shrink-0" />
-									<p className="text-muted-foreground leading-relaxed m-0">
-										{feature}
-									</p>
-								</motion.div>
-							))}
-						</div>
-					</motion.div>
-
-					{/* Results & Challenges */}
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, margin: "-100px" }}
-						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-					>
-						<AnimatedText
-							text="Impact & Learnings"
-							className="block text-3xl md:text-4xl font-bold mb-8"
-						/>
-
-						<div className="space-y-8">
-							<div className="p-8 md:p-10 rounded-3xl border border-border/50 bg-gradient-to-br from-card/40 to-background relative overflow-hidden">
-								<div className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
-									<Zap className="w-64 h-64" />
-								</div>
-								<h3 className="text-2xl font-bold mb-6 relative z-10">
-									Results Delivered
-								</h3>
-								<ul className="space-y-4 relative z-10">
-									{results.map((result, i) => (
-										<li
-											key={`result-${i}`}
-											className="flex items-start gap-4 text-lg text-foreground/90 font-medium"
-										>
-											<span className="mt-2 h-2 w-2 rounded-full bg-primary flex-shrink-0 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
-											{result}
+			{/* Results */}
+			{cs.results.length > 0 && (
+				<section className="py-12 md:py-20">
+					<div className="container">
+						<Reveal>
+							<div className="rounded-card md:rounded-panel bg-olive p-8 md:p-14 text-paper">
+								<Tag>Results</Tag>
+								<h2 className="mt-5 text-3xl md:text-5xl font-bold tracking-tight">
+									What it <span className="text-lime">delivered</span>.
+								</h2>
+								<ul className="mt-8 grid gap-4 md:grid-cols-2">
+									{cs.results.map((r) => (
+										<li key={r} className="flex gap-3 rounded-2xl bg-paper/5 p-5">
+											<ArrowUpRight className="mt-0.5 h-5 w-5 shrink-0 text-lime" />
+											<span className="text-olive-mist leading-relaxed">{r}</span>
 										</li>
 									))}
 								</ul>
 							</div>
+						</Reveal>
+					</div>
+				</section>
+			)}
 
-							<div className="p-8 rounded-3xl border border-border/50 bg-card/20">
-								<h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-									<Wrench className="h-5 w-5 text-muted-foreground" />{" "}
-									Overcoming Challenges
-								</h3>
-								<ul className="space-y-3">
-									{challenges.map((challenge, i) => (
-										<li
-											key={`challenge-${i}`}
-											className="flex items-start gap-3 text-muted-foreground"
-										>
-											<div className="mt-2 w-1.5 h-1.5 rounded-sm bg-muted-foreground/50 flex-shrink-0" />
-											{challenge}
-										</li>
-									))}
-								</ul>
-							</div>
-						</div>
-					</motion.div>
-				</div>
-			</article>
-
-			{/* Footer CTA */}
-			<section className="py-24 border-t border-border/50 bg-muted/5">
-				<div className="container max-w-3xl text-center">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						whileInView={{ opacity: 1, y: 0 }}
-						viewport={{ once: true, margin: "-100px" }}
-						transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+			{/* Prev / next */}
+			<nav aria-label="More projects" className="pb-20 md:pb-28">
+				<div className="container grid gap-3 sm:grid-cols-2">
+					<Link
+						to={`/projects/${prev.slug}`}
+						className="group rounded-card border border-border bg-card p-6 hover:bg-lime-pale transition-colors"
 					>
-						<AnimatedText
-							text="Let's build something next."
-							className="block text-3xl md:text-5xl font-bold tracking-tight mb-6"
-						/>
-						<p className="text-xl text-muted-foreground mb-10">
-							Interested in working together on a similar project?
-						</p>
-						<Link to="/#contact">
-							<Button
-								size="lg"
-								className="rounded-full px-10 py-6 text-lg font-semibold bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20"
-							>
-								Start a Conversation
-							</Button>
-						</Link>
-					</motion.div>
+						<span className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+							<ArrowLeft className="h-4 w-4" /> Previous
+						</span>
+						<span className="mt-2 block text-2xl font-bold">{prev.name}</span>
+					</Link>
+					<Link
+						to={`/projects/${next.slug}`}
+						className="group rounded-card bg-olive p-6 text-right text-paper hover:bg-olive/90 transition-colors"
+					>
+						<span className="inline-flex items-center gap-2 text-xs font-semibold text-olive-mist">
+							Next <ArrowRight className="h-4 w-4" />
+						</span>
+						<span className="mt-2 block text-2xl font-bold text-lime">{next.name}</span>
+					</Link>
 				</div>
-			</section>
-		</div>
+			</nav>
+
+			<Contact />
+		</>
 	);
 };
 

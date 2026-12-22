@@ -12,10 +12,24 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        script: ['"Dancing Script"', 'cursive'],
       },
       colors: {
+        // Brand palette (fixed, does not flip in .theme-dark)
+        lime: { DEFAULT: "#DDF16F", pale: "#EAF5BE" },
+        olive: { DEFAULT: "#2B3513", soft: "#4C5535", mist: "#C9D3AE" },
+        ink: "#1F2610",
+        paper: "#F4F6EC",
+        moss: "#5E7D17",
+        leaf: "#8EA83A",
+        line: "#E1E6CF",
+        // Semantic tokens (flip inside .theme-dark)
+        highlight: "hsl(var(--highlight))",
+        tag: {
+          DEFAULT: "hsl(var(--tag))",
+          foreground: "hsl(var(--tag-foreground))",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -24,7 +38,6 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
-          glow: "hsl(var(--primary-glow))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -62,6 +75,8 @@ export default {
         },
       },
       borderRadius: {
+        card: "28px",
+        panel: "48px",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
@@ -70,15 +85,15 @@ export default {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
         "fade-in": { "0%": { opacity: "0", transform: "translateY(10px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
-        "shimmer": { "0%": { backgroundPosition: "-200% 0" }, "100%": { backgroundPosition: "200% 0" } },
         "float": { "0%, 100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-8px)" } },
+        "blink": { "0%, 49%": { opacity: "1" }, "50%, 100%": { opacity: "0" } },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.5s ease-out",
-        "shimmer": "shimmer 3s linear infinite",
         "float": "float 6s ease-in-out infinite",
+        "blink": "blink 1s step-end infinite",
       },
     },
   },

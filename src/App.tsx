@@ -9,6 +9,7 @@ import Projects from "./pages/Projects.tsx";
 import ProjectDetail from "./pages/ProjectDetail.tsx";
 import Education from "./pages/Education.tsx";
 import Experience from "./pages/Experience.tsx";
+import Packages from "./pages/Packages.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { Layout } from "@/components/portfolio/Layout";
 
@@ -27,6 +28,7 @@ const App = () => (
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/education" element={<Education />} />
             <Route path="/experience" element={<Experience />} />
+            <Route path="/packages" element={<Packages />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
