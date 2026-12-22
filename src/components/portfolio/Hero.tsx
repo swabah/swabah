@@ -6,6 +6,7 @@ import swabahImg from "@/assets/swabah-hero.webp";
 import { ease } from "./primitives";
 
 const builds = ["SaaS platforms", "AI agents", "RAG pipelines", "business websites"];
+const longest = builds.reduce((a, b) => (b.length > a.length ? b : a));
 
 /* Cycles through phrases with a type-and-erase effect. */
 const useTypewriter = (words: string[]) => {
@@ -89,10 +90,10 @@ export const Hero = () => {
 				className="absolute inset-0 -z-10 [background:radial-gradient(700px_circle_at_var(--x)_var(--y),rgba(221,241,111,0.08),transparent_65%)]"
 			/>
 
-			<div className="container flex min-h-0 flex-1 flex-col lg:justify-center">
-				{/* Copy: sizes follow the screen's height as well as its width */}
-				<div className="relative z-10 shrink-0 pt-[max(6rem,15svh)] lg:w-[56%] lg:pt-0">
-					<h1 className="text-[clamp(2.6rem,min(9vw,10svh),7.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+			<div className="container flex min-h-0 flex-1 flex-col items-center text-center">
+				{/* Copy: centred; sizes follow the screen's height as well as its width */}
+				<div className="relative z-10 flex shrink-0 flex-col items-center pt-[calc(4.5rem+clamp(2rem,7svh,4.5rem))]">
+					<h1 className="text-[clamp(2rem,min(5.5vw,6.2svh),4rem)] font-extrabold leading-[1] tracking-[-0.04em]">
 						{[
 							<>Full Stack</>,
 							<>
@@ -114,26 +115,32 @@ export const Hero = () => {
 
 					<motion.p
 						{...rise(0.55)}
-						className="mt-[clamp(1rem,3svh,2rem)] text-[clamp(1rem,2.3svh,1.25rem)] leading-relaxed text-olive-mist"
+						className="mt-[clamp(0.5rem,1.6svh,1rem)] text-[clamp(0.9rem,1.8svh,1.05rem)] leading-relaxed text-olive-mist"
 					>
 						I'm <span className="font-script text-[1.35em] text-lime">Ahmed Swabah</span>. I build{" "}
-						<span className="whitespace-nowrap font-semibold text-paper">
-							{typed}
-							<span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-blink bg-lime" />
+						{/* Fixed width (the longest phrase) so the centred line doesn't shift while typing */}
+						<span className="inline-grid whitespace-nowrap text-left align-bottom font-semibold text-paper">
+							<span aria-hidden className="invisible col-start-1 row-start-1 pr-1">
+								{longest}
+							</span>
+							<span className="col-start-1 row-start-1">
+								{typed}
+								<span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-blink bg-lime" />
+							</span>
 						</span>
 					</motion.p>
 
 					<motion.div
 						{...rise(0.7)}
-						className="mt-[clamp(1.5rem,5svh,3rem)] flex flex-wrap items-center gap-x-6 gap-y-4"
+						className="mt-[clamp(1rem,2.6svh,1.75rem)] flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
 					>
 						<Magnetic>
 							<Link
 								to="/projects"
-								className="group inline-flex items-center gap-3 rounded-full bg-lime py-2 pl-6 pr-2 text-sm font-bold text-ink"
+								className="group inline-flex items-center gap-2.5 rounded-full bg-lime py-1.5 pl-5 pr-1.5 text-sm font-bold text-ink"
 							>
 								See my work
-								<span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime transition-transform duration-300 group-hover:rotate-45">
+								<span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-lime transition-transform duration-300 group-hover:rotate-45">
 									<ArrowUpRight className="h-4 w-4" />
 								</span>
 							</Link>
@@ -150,17 +157,17 @@ export const Hero = () => {
 					</motion.div>
 				</div>
 
-				{/* Portrait, standing on the bottom edge: fills what's left on phones, 86% of the height on desktop */}
+				{/* Portrait, centred and standing on the bottom edge; takes what height is left, up to 54% of the screen */}
 				<motion.div
 					style={{ x: portraitX }}
 					initial={{ opacity: 0, y: 60 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 1.3, delay: 0.25, ease }}
-					className="pointer-events-none relative mt-6 flex min-h-0 flex-1 items-end justify-center lg:absolute lg:bottom-0 lg:right-[4%] lg:mt-0 lg:h-[86svh] lg:max-h-[900px] lg:flex-none"
+					className="pointer-events-none relative mt-[clamp(0.75rem,2.5svh,1.5rem)] flex min-h-0 w-full flex-1 items-end justify-center"
 				>
 					<div
 						aria-hidden
-						className="absolute bottom-0 left-1/2 -z-10 h-[78%] w-[130%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(221,241,111,0.30),rgba(142,168,58,0.12)_55%,transparent)] blur-2xl"
+						className="absolute bottom-0 left-1/2 -z-10 h-[70%] w-[min(760px,120%)] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(221,241,111,0.30),rgba(142,168,58,0.12)_55%,transparent)] blur-2xl"
 					/>
 					<img
 						src={swabahImg}
@@ -170,7 +177,7 @@ export const Hero = () => {
 						{...{ fetchpriority: "high" }}
 						decoding="async"
 						draggable={false}
-						className="block h-full max-h-full w-auto max-w-full select-none object-contain object-bottom"
+						className="block h-full max-h-[54svh] w-auto max-w-full select-none object-contain object-bottom"
 					/>
 				</motion.div>
 			</div>
