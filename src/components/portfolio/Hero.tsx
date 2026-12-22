@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import swabahImg from "@/assets/swabah-hero.png";
 import { isAIProject, projects } from "@/data/projects";
-import { profile, socials as allSocials } from "@/data/profile";
+import { socials as allSocials } from "@/data/profile";
 import { ease } from "./primitives";
 
 const socials = allSocials.filter((s) => s.label !== "Instagram");
@@ -59,27 +59,22 @@ const rise = (delay: number) => ({
 });
 
 export const Hero = () => {
-	const stage = useRef<HTMLDivElement>(null);
+	const stage = useRef<HTMLElement>(null);
 	const reduce = useReducedMotion();
 	const typed = useTypewriter(builds);
 
+	// Cursor drives a soft spotlight and a slight parallax on the portrait.
 	const mx = useMotionValue(0);
-	const my = useMotionValue(0);
-	const sx = useSpring(mx, { stiffness: 90, damping: 20 });
-	const sy = useSpring(my, { stiffness: 90, damping: 20 });
-	const rotateY = useTransform(sx, [-0.5, 0.5], [-6, 6]);
-	const rotateX = useTransform(sy, [-0.5, 0.5], [5, -5]);
+	const sx = useSpring(mx, { stiffness: 60, damping: 20 });
+	const portraitX = useTransform(sx, [-0.5, 0.5], [-14, 14]);
 
-	const onMove = (e: MouseEvent<HTMLDivElement>) => {
+	const onMove = (e: MouseEvent<HTMLElement>) => {
 		const el = stage.current;
 		if (!el || reduce) return;
 		const r = el.getBoundingClientRect();
-		const px = (e.clientX - r.left) / r.width;
-		const py = (e.clientY - r.top) / r.height;
-		el.style.setProperty("--x", `${px * 100}%`);
-		el.style.setProperty("--y", `${py * 100}%`);
-		mx.set(px - 0.5);
-		my.set(py - 0.5);
+		el.style.setProperty("--x", `${e.clientX - r.left}px`);
+		el.style.setProperty("--y", `${e.clientY - r.top}px`);
+		mx.set((e.clientX - r.left) / r.width - 0.5);
 	};
 
 	const stats = [
@@ -89,126 +84,97 @@ export const Hero = () => {
 	];
 
 	return (
-		<section id="home" className="pt-20 pb-6 md:pt-24 md:pb-10">
-			<div className="container">
-				<motion.div
-					ref={stage}
-					onMouseMove={onMove}
-					onMouseLeave={() => (mx.set(0), my.set(0))}
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					transition={{ duration: 0.8 }}
-					style={{ ["--x" as string]: "75%", ["--y" as string]: "40%" }}
-					className="relative isolate overflow-hidden rounded-card md:rounded-panel bg-olive text-paper"
-				>
-					{/* Cursor spotlight */}
-					<div
-						aria-hidden
-						className="absolute inset-0 -z-10 [background:radial-gradient(600px_circle_at_var(--x)_var(--y),rgba(221,241,111,0.10),transparent_65%)]"
-					/>
+		<section
+			id="home"
+			ref={stage}
+			onMouseMove={onMove}
+			onMouseLeave={() => mx.set(0)}
+			style={{ ["--x" as string]: "70%", ["--y" as string]: "40%" }}
+			className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-olive text-paper"
+		>
+			{/* Cursor spotlight */}
+			<div
+				aria-hidden
+				className="absolute inset-0 -z-10 [background:radial-gradient(700px_circle_at_var(--x)_var(--y),rgba(221,241,111,0.08),transparent_65%)]"
+			/>
 
-					<div className="grid items-center gap-12 px-7 pt-12 pb-10 sm:px-12 sm:pt-16 lg:min-h-[620px] lg:grid-cols-[1.25fr_1fr] lg:gap-8 lg:px-16 lg:py-16">
-						{/* Copy */}
-						<div>
-							<motion.p {...rise(0.1)} className="flex items-center gap-2 text-sm font-medium text-olive-mist">
-								<span className="relative flex h-2 w-2">
-									<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
-									<span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-								</span>
-								Available for work
-							</motion.p>
+			<div className="container flex flex-1 flex-col lg:flex-row lg:items-center">
+				{/* Copy */}
+				<div className="relative z-10 pt-32 pb-10 lg:w-[58%] lg:py-32">
+					<motion.p {...rise(0.1)} className="flex items-center gap-2 text-sm font-medium text-olive-mist">
+						<span className="relative flex h-2 w-2">
+							<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
+							<span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+						</span>
+						Available for work · Kozhikode, Kerala
+					</motion.p>
 
-							<h1 className="mt-8 text-[clamp(3rem,7.2vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
-								{[
-									<>Full Stack</>,
-									<>
-										<span className="text-lime">AI</span> Engineer.
-									</>,
-								].map((line, i) => (
-									<span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.1em]">
-										<motion.span
-											className="block"
-											initial={{ y: "110%" }}
-											animate={{ y: 0 }}
-											transition={{ duration: 1.1, delay: 0.2 + i * 0.12, ease }}
-										>
-											{line}
-										</motion.span>
-									</span>
-								))}
-							</h1>
-
-							<motion.p {...rise(0.55)} className="mt-7 max-w-md text-lg leading-relaxed text-olive-mist">
-								I'm <span className="font-script text-2xl text-lime">Ahmed Swabah</span>. I build{" "}
-								<span className="whitespace-nowrap font-semibold text-paper">
-									{typed}
-									<span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-blink bg-lime" />
-								</span>
-								<br />
-								from the interface to the AI behind it.
-							</motion.p>
-
-							<motion.div {...rise(0.7)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-								<Magnetic>
-									<Link
-										to="/projects"
-										className="group inline-flex items-center gap-3 rounded-full bg-lime py-2 pl-6 pr-2 text-sm font-bold text-ink"
-									>
-										See my work
-										<span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime transition-transform duration-300 group-hover:rotate-45">
-											<ArrowUpRight className="h-4 w-4" />
-										</span>
-									</Link>
-								</Magnetic>
-								<Link
-									to="/packages"
-									className="group inline-flex items-center gap-1.5 text-sm font-semibold text-paper/80 hover:text-lime transition-colors"
+					<h1 className="mt-8 text-[clamp(3rem,7.6vw,7.5rem)] font-extrabold leading-[0.95] tracking-[-0.045em]">
+						{[
+							<>Full Stack</>,
+							<>
+								<span className="text-lime">AI</span> Engineer.
+							</>,
+						].map((line, i) => (
+							<span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.1em]">
+								<motion.span
+									className="block"
+									initial={{ y: "110%" }}
+									animate={{ y: 0 }}
+									transition={{ duration: 1.1, delay: 0.2 + i * 0.12, ease }}
 								>
-									<span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
-										Website packages
-									</span>
-									<ArrowUpRight className="h-4 w-4" />
-								</Link>
-							</motion.div>
-						</div>
+									{line}
+								</motion.span>
+							</span>
+						))}
+					</h1>
 
-						{/* Portrait */}
-						<div className="relative mx-auto w-full max-w-[420px] pt-[18%] [perspective:1000px]">
-							<motion.div
-								style={{ rotateX, rotateY }}
-								initial={{ opacity: 0, y: 30 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 1.2, delay: 0.3, ease }}
-								className="relative aspect-square"
+					<motion.p {...rise(0.55)} className="mt-7 max-w-md text-lg leading-relaxed text-olive-mist">
+						I'm <span className="font-script text-2xl text-lime">Ahmed Swabah</span>. I build{" "}
+						<span className="whitespace-nowrap font-semibold text-paper">
+							{typed}
+							<span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] animate-blink bg-lime" />
+						</span>
+						<br />
+						from the interface to the AI behind it.
+					</motion.p>
+
+					<motion.div {...rise(0.7)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+						<Magnetic>
+							<Link
+								to="/projects"
+								className="group inline-flex items-center gap-3 rounded-full bg-lime py-2 pl-6 pr-2 text-sm font-bold text-ink"
 							>
-								<div className="absolute inset-0 rounded-full bg-lime" />
-								<div className="absolute inset-x-0 bottom-0 top-[-30%] overflow-hidden rounded-b-full">
-									<img
-										src={swabahImg}
-										alt="Ahmed Swabah"
-										className="absolute bottom-0 left-1/2 h-[96%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
-									/>
-								</div>
-							</motion.div>
-						</div>
-					</div>
+								See my work
+								<span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime transition-transform duration-300 group-hover:rotate-45">
+									<ArrowUpRight className="h-4 w-4" />
+								</span>
+							</Link>
+						</Magnetic>
+						<Link
+							to="/packages"
+							className="group inline-flex items-center gap-1.5 text-sm font-semibold text-paper/80 hover:text-lime transition-colors"
+						>
+							<span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
+								Website packages
+							</span>
+							<ArrowUpRight className="h-4 w-4" />
+						</Link>
+					</motion.div>
 
-					{/* Footer row */}
 					<motion.div
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
-						transition={{ duration: 0.8, delay: 0.9 }}
-						className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 px-7 py-5 sm:px-12 lg:px-16"
+						transition={{ duration: 0.8, delay: 0.95 }}
+						className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-olive-mist"
 					>
-						<p className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-olive-mist">
-							{stats.map((s) => (
-								<span key={s.label}>
-									<span className="font-bold text-lime">{s.n}</span> {s.label}
-								</span>
-							))}
-							<span className="hidden sm:inline">{profile.location}</span>
-						</p>
-						<div className="-mr-2 flex items-center">
+						{stats.map((s) => (
+							<span key={s.label}>
+								<span className="font-bold text-lime">{s.n}</span> {s.label}
+							</span>
+						))}
+						<span aria-hidden className="hidden h-4 w-px bg-paper/15 sm:block" />
+						<span className="-ml-2 flex items-center">
 							{socials.map(({ href, icon: Icon, label }) => (
 								<a
 									key={label}
@@ -221,10 +187,32 @@ export const Hero = () => {
 									<Icon className="h-[18px] w-[18px]" />
 								</a>
 							))}
-						</div>
+						</span>
 					</motion.div>
+				</div>
+
+				{/* Portrait, standing on the bottom edge */}
+				<motion.div
+					style={{ x: portraitX }}
+					initial={{ opacity: 0, y: 60 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 1.3, delay: 0.25, ease }}
+					className="pointer-events-none relative mt-auto flex justify-center lg:absolute lg:bottom-0 lg:right-[4%] lg:mt-0 lg:block"
+				>
+					<div
+						aria-hidden
+						className="absolute bottom-0 left-1/2 -z-10 h-[78%] w-[130%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(221,241,111,0.30),rgba(142,168,58,0.12)_55%,transparent)] blur-2xl"
+					/>
+					<img
+						src={swabahImg}
+						alt="Ahmed Swabah"
+						className="block h-[52svh] w-auto max-w-none select-none object-contain object-bottom lg:h-[86svh] lg:max-h-[900px]"
+					/>
 				</motion.div>
 			</div>
+
+			{/* Soft fade into the page */}
+			<div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-olive to-transparent" />
 		</section>
 	);
 };

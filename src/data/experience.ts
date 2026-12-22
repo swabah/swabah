@@ -19,11 +19,11 @@ export const experienceData: ExperienceItem[] = [
 		role: "Full Stack Developer",
 		company: "upskillabs",
 		companyUrl: "https://www.linkedin.com/company/upskillabs/",
-		type: "Part-time",
-		period: "Mar 2025 - Mar 2026",
-		duration: "1 yr 1 mo",
+		type: "Full-time",
+		period: "Mar 2025 - Present",
+		duration: "1 yr 10 mos",
 		location: "Kerala, India · Hybrid",
-		isCurrent: false,
+		isCurrent: true,
 		description:
 			"Engineered full-stack features using the MERN stack and TypeScript, building responsive interfaces and robust backend endpoints.",
 		highlights: [
@@ -46,7 +46,7 @@ export const experienceData: ExperienceItem[] = [
 		companyUrl: "https://www.linkedin.com/company/galamine-ai/",
 		type: "Full-time",
 		period: "Sep 2025 - Present",
-		duration: "1 yr 2 mos",
+		duration: "1 yr 4 mos",
 		location: "India · Remote",
 		isCurrent: true,
 		description:

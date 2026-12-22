@@ -126,8 +126,8 @@ function renderExperience(title, company, type, period, location, skills, bullet
 renderExperience(
   'Full Stack Developer',
   'upskillabs',
-  'Part-time',
-  'Mar 2025 – Mar 2026',
+  'Full-time',
+  'Mar 2025 – Present',
   'Kerala, India · Hybrid',
   'Node.js, MERN Stack, Tailwind CSS, TypeScript, MongoDB',
   [

@@ -35,6 +35,9 @@ export const Navbar = () => {
 		};
 	}, [open]);
 
+	// Over the dark full-screen hero, before the bar turns solid.
+	const onDark = pathname === "/" && !scrolled && !open;
+
 	const isActive = (href: string) =>
 		href.startsWith("/#") ? pathname === "/" && hash === href.slice(1) : pathname.startsWith(href);
 
@@ -48,7 +51,7 @@ export const Navbar = () => {
 						: "bg-transparent border border-transparent",
 				)}
 			>
-				<Link to="/" className="font-script text-2xl leading-none text-ink" aria-label={`${profile.name}, home`}>
+				<Link to="/" className={cn("font-script text-2xl leading-none transition-colors", onDark ? "text-lime" : "text-ink")} aria-label={`${profile.name}, home`}>
 					swabaaa.h
 				</Link>
 
@@ -61,7 +64,9 @@ export const Navbar = () => {
 									"rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
 									isActive(l.href)
 										? "bg-lime-pale text-ink"
-										: "text-olive-soft hover:text-ink hover:bg-ink/5",
+										: onDark
+											? "text-paper/75 hover:text-lime hover:bg-paper/5"
+											: "text-olive-soft hover:text-ink hover:bg-ink/5",
 								)}
 							>
 								{l.label}
@@ -74,20 +79,29 @@ export const Navbar = () => {
 					<a
 						href={profile.resume}
 						download
-						className="hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-semibold text-olive-soft hover:text-ink hover:bg-ink/5 transition-colors"
+						className={cn(
+							"hidden sm:inline-flex rounded-full px-4 py-2 text-sm font-semibold transition-colors",
+							onDark ? "text-paper/75 hover:text-lime hover:bg-paper/5" : "text-olive-soft hover:text-ink hover:bg-ink/5",
+						)}
 					>
 						Resume
 					</a>
 					<Link
 						to="/#contact"
-						className="inline-flex rounded-full bg-olive px-4 py-2.5 text-sm font-semibold text-lime hover:bg-olive/90 transition-colors"
+						className={cn(
+							"inline-flex rounded-full px-4 py-2.5 text-sm font-semibold transition-colors",
+							onDark ? "bg-lime text-ink hover:bg-lime/90" : "bg-olive text-lime hover:bg-olive/90",
+						)}
 					>
 						Let's talk
 					</Link>
 					<button
 						type="button"
 						onClick={() => setOpen((v) => !v)}
-						className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/5"
+						className={cn(
+							"lg:hidden flex h-10 w-10 items-center justify-center rounded-full transition-colors",
+							onDark ? "text-paper hover:bg-paper/5" : "text-ink hover:bg-ink/5",
+						)}
 						aria-label={open ? "Close menu" : "Open menu"}
 						aria-expanded={open}
 					>
